@@ -2,7 +2,10 @@
 
 Official logo files go here, one per DNO, named by slug:
 
-    ukpn.svg  ssen.svg  npg.svg  enwl.svg  spen.svg  nged.svg
+    ukpn.png  ssen.png  npg.png  enwl.png  spen.png  nged.png
+
+The files are white (GTC and SPEN grey) on transparent, so always place them
+on a dark background. The homepage logo strip also uses esb, gtc, manx and nie.
 
 Use only the official files supplied by each DNO (check their usage terms).
 Do not draw, approximate or hotlink logos.

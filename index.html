@@ -125,7 +125,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=2b1aa4ac">
+    <link rel="stylesheet" href="/assets/site.css?v=13841b7d">
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>
@@ -220,69 +220,37 @@
               </div>
             </div>
 
-            <!-- Visual Diagram -->
-            <div class="w-full min-h-[480px] bg-white rounded-3xl overflow-hidden border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative flex flex-col items-center justify-center py-10 px-4">
-              <div class="opacity-[0.15] absolute top-0 right-0 bottom-0 left-0" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 24px 24px"></div>
-              <div class="z-10 flex flex-col w-full relative items-center">
-                <!-- Node 1 -->
-                <div class="px-4 py-3 border-2 border-black rounded-xl bg-gray-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 w-64 relative z-10">
-                  <div class="w-10 h-10 rounded-lg bg-gray-700 border-2 border-black flex items-center justify-center shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-semibold text-sm tracking-tight text-white">Your Job Details</div>
-                    <div class="text-[11px] text-gray-400 font-medium leading-tight">Email or upload</div>
-                  </div>
-                  <div class="absolute w-1 h-6 bg-black left-1/2 -bottom-6 -translate-x-1/2 z-0"></div>
-                </div>
+            <!-- Process Video -->
+            <div class="w-full aspect-video bg-black rounded-3xl overflow-hidden border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <video id="hero-video" class="w-full h-full object-cover" autoplay muted loop playsinline preload="metadata" poster="/assets/video/process-v1-poster.webp" width="1280" height="720" aria-label="How Grid Submit handles a DNO application, from site details to approval">
+                <source src="/assets/video/process-v1.mp4" type="video/mp4">
+              </video>
+              <script>
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  var v = document.getElementById('hero-video');
+                  v.removeAttribute('autoplay');
+                  v.pause();
+                }
+              </script>
+            </div>
+          </div>
+        </section>
 
-                <!-- Node 2 -->
-                <div class="flex gap-4 z-10 bg-gray-800 w-64 border-black border-2 rounded-xl mt-6 pt-3 pr-4 pb-3 pl-4 relative shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] items-center">
-                  <div class="flex shrink-0 bg-gray-700 w-10 h-10 border-black border-2 rounded-lg items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14H4z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-semibold text-sm tracking-tight text-white">GridSubmit</div>
-                    <div class="text-[11px] text-gray-400 font-medium leading-tight">We prepare & submit</div>
-                  </div>
-                  <div class="absolute w-1 h-3 bg-black left-1/2 -bottom-3 -translate-x-1/2 z-0"></div>
-                </div>
-
-                <!-- Node 3: DNOs -->
-                <div class="flex items-center justify-center gap-4 w-full relative z-10 mt-6">
-                  <div class="absolute w-[288px] h-1 bg-black left-1/2 -translate-x-1/2 z-0 -top-3"></div>
-                  <div class="absolute w-[288px] flex justify-between left-1/2 -translate-x-1/2 z-0 -top-3">
-                    <div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div>
-                  </div>
-                  <div class="w-14 h-14 rounded-xl border-2 border-black bg-gray-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-[10px] text-white font-bold z-10 relative text-center leading-tight px-1">UKPN</div>
-                  <div class="w-14 h-14 rounded-xl border-2 border-black bg-gray-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-[10px] text-white font-bold z-10 relative text-center leading-tight px-1">NG</div>
-                  <div class="w-14 h-14 rounded-xl border-2 border-black bg-gray-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-[10px] text-white font-bold z-10 relative text-center leading-tight px-1">SSEN</div>
-                  <div class="w-14 h-14 rounded-xl border-2 border-black bg-gray-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-[10px] text-white font-bold z-10 relative text-center leading-tight px-1">NPG</div>
-                  <div class="w-14 h-14 rounded-xl border-2 border-black bg-gray-800 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center text-[10px] text-white font-bold z-10 relative text-center leading-tight px-1">SPEN</div>
-                  <div class="absolute w-[288px] flex justify-between items-end left-1/2 -translate-x-1/2 z-0 -bottom-3 h-3">
-                    <div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div><div class="w-1 h-3 bg-black"></div>
-                  </div>
-                  <div class="absolute w-[288px] h-1 bg-black left-1/2 -translate-x-1/2 z-0 -bottom-3"></div>
-                  <div class="absolute w-1 h-6 bg-black left-1/2 -bottom-6 -translate-x-1/2 z-0"></div>
-                </div>
-
-                <!-- Node 4: Success -->
-                <div class="px-4 py-3 border-2 border-black rounded-xl bg-[#84CC16] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-4 w-64 relative z-10 mt-6">
-                  <div class="w-10 h-10 rounded-lg bg-white border-2 border-black flex items-center justify-center shrink-0">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <div class="font-semibold text-sm tracking-tight text-black">Approved!</div>
-                    <div class="text-[11px] text-black/80 font-medium leading-tight">Export number issued</div>
-                  </div>
-                </div>
-              </div>
+        <!-- DNO Logo Strip -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <div class="bg-black border-2 border-black rounded-2xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] px-6 py-8">
+            <p class="text-center text-sm font-semibold uppercase tracking-widest text-[#84CC16] mb-6">We submit to every UK network operator</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-6">
+              <img src="/assets/dno/ukpn.png" alt="UK Power Networks logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/nged.png" alt="National Grid logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/ssen.png" alt="Scottish &amp; Southern Electricity Networks logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/spen.png" alt="SP Energy Networks logo" width="120" height="40" loading="lazy" class="brightness-0 invert h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/enwl.png" alt="Electricity North West logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/npg.png" alt="Northern Powergrid logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/nie.png" alt="NIE Networks logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/esb.png" alt="ESB Networks logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/gtc.png" alt="GTC logo" width="120" height="40" loading="lazy" class="brightness-0 invert h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
+              <img src="/assets/dno/manx.png" alt="Manx Utilities logo" width="120" height="40" loading="lazy" class="h-10 w-auto opacity-80 hover:opacity-100 transition-opacity">
             </div>
           </div>
         </section>
@@ -446,12 +414,12 @@
               <h3 class="text-2xl font-semibold tracking-tight mb-6">Six operators, six processes</h3>
 
               <div class="grid grid-cols-3 gap-2 mb-6">
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-blue-600" aria-hidden="true" focusable="false"><use href="#i-solar-transmission-circle-linear"></use></svg><span class="text-[10px] font-bold mt-1">UKPN</span></div>
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-green-600" aria-hidden="true" focusable="false"><use href="#i-solar-plug-circle-linear"></use></svg><span class="text-[10px] font-bold mt-1">NGED</span></div>
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-red-600" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-circle-linear"></use></svg><span class="text-[10px] font-bold mt-1">SSEN</span></div>
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-orange-500" aria-hidden="true" focusable="false"><use href="#i-solar-socket-linear"></use></svg><span class="text-[10px] font-bold mt-1">SPEN</span></div>
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-teal-600" aria-hidden="true" focusable="false"><use href="#i-solar-settings-minimalistic-linear"></use></svg><span class="text-[10px] font-bold mt-1">ENWL</span></div>
-                <div class="aspect-square rounded-xl border-2 border-black bg-white flex flex-col items-center justify-center text-center p-1"><svg class="gs-icon text-2xl text-purple-600" aria-hidden="true" focusable="false"><use href="#i-solar-lightbulb-bolt-linear"></use></svg><span class="text-[10px] font-bold mt-1">NPg</span></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/ukpn.png" alt="UK Power Networks logo" width="120" height="40" loading="lazy" class="w-full h-auto max-h-full object-contain"></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/nged.png" alt="National Grid logo" width="120" height="40" loading="lazy" class="w-full h-auto max-h-full object-contain"></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/ssen.png" alt="SSEN logo" width="120" height="40" loading="lazy" class="w-full h-auto max-h-full object-contain"></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/spen.png" alt="SP Energy Networks logo" width="120" height="40" loading="lazy" class="brightness-0 invert w-full h-auto max-h-full object-contain"></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/enwl.png" alt="Electricity North West logo" width="120" height="40" loading="lazy" class="w-full h-auto max-h-full object-contain"></div>
+                <div class="aspect-[3/2] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center p-2"><img src="/assets/dno/npg.png" alt="Northern Powergrid logo" width="120" height="40" loading="lazy" class="w-full h-auto max-h-full object-contain"></div>
               </div>
 
               <div class="space-y-4 text-gray-700 leading-relaxed">

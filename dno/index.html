@@ -94,7 +94,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=2b1aa4ac">
+    <link rel="stylesheet" href="/assets/site.css?v=13841b7d">
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
     <style>html{scroll-behavior:smooth;}[id]{scroll-margin-top:6rem;}</style>
@@ -453,7 +453,7 @@
 
     </div>
   <script>document.querySelectorAll('[data-current-year]').forEach((el)=>{el.textContent=String(new Date().getFullYear());});</script>
-  <script src="/assets/dno.js?v=356c6768"></script>
+  <script src="/assets/dno.js?v=6186b9d9"></script>
   <script>
   // Find My DNO. Everything runs here in the browser: the MPAN or postcode is
   // never sent, logged or stored. Analytics records only the resulting DNO slug.
@@ -498,9 +498,12 @@
     }
 
     var BADGE_TILE = 'h-14 px-4 min-w-[96px] rounded-xl border-2 border-black bg-[#fefce8] flex items-center justify-center font-bold text-lg tracking-tight';
+    // Logo files are white on transparent, so they sit on a dark tile. SPEN's
+    // file is grey, so it is filtered to white to stay readable.
+    var LOGO_TILE = 'h-14 px-4 min-w-[96px] rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center';
     function logo(c) {
       if (D.DNO_LOGOS.indexOf(c.slug) !== -1) {
-        return '<img src="/assets/dno/' + c.slug + '.svg" alt="' + c.name + ' logo" width="160" height="56" class="h-14 w-auto max-w-[160px] object-contain" data-short="' + c.short + '">';
+        return '<div class="' + LOGO_TILE + '"><img src="/assets/dno/' + c.slug + '.png" alt="' + c.name + ' logo" width="120" height="40" class="h-10 w-auto max-w-[120px] object-contain' + (c.slug === 'spen' ? ' brightness-0 invert' : '') + '" data-short="' + c.short + '"></div>';
       }
       return '<div class="' + BADGE_TILE + '" aria-hidden="true">' + c.short + '</div>';
     }
@@ -512,7 +515,7 @@
       tile.className = BADGE_TILE;
       tile.setAttribute('aria-hidden', 'true');
       tile.textContent = img.dataset.short;
-      img.replaceWith(tile);
+      img.parentNode.replaceWith(tile);
     }, true);
 
     var BADGES = {

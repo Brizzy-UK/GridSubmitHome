@@ -12,9 +12,9 @@
   // `npm run build:site` so the static hrefs in the HTML are rewritten too.
   const DNO_PAGES_LIVE = false;
 
-  // Slugs with an official logo file at /assets/dno/{slug}.svg. Add a slug
+  // Slugs with an official logo file at /assets/dno/{slug}.png. Add a slug
   // here only once its file is committed; until then a text badge is shown.
-  const DNO_LOGOS = [];
+  const DNO_LOGOS = ['ukpn', 'nged', 'spen', 'npg', 'enwl', 'ssen'];
 
   // CONFIRM: official website URLs and logo usage terms (brief item 9).
   const DNOS = {
