@@ -2,68 +2,99 @@
 <html lang="en" style="overscroll-behavior-x: none;"><head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>UK Distribution Network Operators: Find Your DNO | Grid Submit</title>
-    <meta name="description" content="The six GB distribution network operators, the regions they cover and the MPAN distributor IDs that identify them. Find the DNO for any solar installation site.">
+    <title>Find My DNO: Network Operator Lookup by MPAN or Postcode</title>
+    <meta name="description" content="Find your Distribution Network Operator from your MPAN (exact) or postcode (with a confidence rating). Free UK DNO lookup for installers and homeowners.">
     <link rel="canonical" href="https://www.gridsubmit.co.uk/dno/">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="UK Distribution Network Operators: Find Your DNO | Grid Submit">
-    <meta property="og:description" content="The six GB distribution network operators, the regions they cover and the MPAN distributor IDs that identify them. Find the DNO for any solar installation site.">
+    <meta property="og:title" content="Find My DNO: Network Operator Lookup by MPAN or Postcode">
+    <meta property="og:description" content="Find your Distribution Network Operator from your MPAN (exact) or postcode (with a confidence rating). Free UK DNO lookup for installers and homeowners.">
     <meta property="og:url" content="https://www.gridsubmit.co.uk/dno/">
     <meta property="og:site_name" content="Grid Submit">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Find My DNO: Network Operator Lookup by MPAN or Postcode">
+    <meta name="twitter:description" content="Find your Distribution Network Operator from your MPAN (exact) or postcode (with a confidence rating). Free UK DNO lookup for installers and homeowners.">
     <meta name="application-name" content="Grid Submit">
     <meta name="apple-mobile-web-app-title" content="Grid Submit">
     <meta name="robots" content="index, follow">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "UK Distribution Network Operators",
+      "@type": "WebApplication",
+      "name": "Find My DNO",
       "url": "https://www.gridsubmit.co.uk/dno/",
-      "description": "Reference guide to the six GB distribution network operator groups, the regions they cover and their MPAN distributor IDs.",
+      "description": "Find the Distribution Network Operator for a GB property from its MPAN (exact) or postcode (estimate with a confidence rating). Runs in the browser; the MPAN is never sent anywhere.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-GB",
       "publisher": {
         "@type": "Organization",
         "name": "Grid Submit",
         "url": "https://gridsubmit.co.uk"
-      },
-      "mainEntity": {
-        "@type": "ItemList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "UK Power Networks"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "National Grid Electricity Distribution"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Northern Powergrid"
-          },
-          {
-            "@type": "ListItem",
-            "position": 4,
-            "name": "Electricity North West"
-          },
-          {
-            "@type": "ListItem",
-            "position": 5,
-            "name": "SP Energy Networks"
-          },
-          {
-            "@type": "ListItem",
-            "position": 6,
-            "name": "SSEN"
-          }
-        ]
       }
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=3156bdb1">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.gridsubmit.co.uk/"},
+        {"@type": "ListItem", "position": 2, "name": "Find My DNO", "item": "https://www.gridsubmit.co.uk/dno/"}
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I find my DNO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look at the MPAN on your electricity bill. The first two digits of the 13-digit core number are the distributor ID, which identifies the licence area and so the DNO. Enter it in the Find My DNO tool for an exact answer. If you don't have a bill to hand, the postcode tab gives an estimate with a confidence level."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my MPAN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On your electricity bill, usually in a box labelled MPAN or Supply Number. The full MPAN has 21 digits over two rows; the 13-digit core is the bottom row. Your supplier can also tell you it. For solar you will often have a separate export MPAN as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does my export MPAN have the same DNO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. An export MPAN carries the same distributor ID as the import MPAN at the same property, so either number gives the same answer. Use whichever is easier to find. Both identify the local network the property is connected to, whichever energy supplier buys the exported electricity."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my postcode is on a boundary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some postcode areas are split between two or more DNOs, so a postcode lookup can only give an estimate. Grid Submit's tool shows every likely operator with a confidence level. The MPAN is exact, so use it to confirm before submitting anything: an application sent to the wrong DNO tends to sit unanswered rather than bounce back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is an IDNO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An independent distribution network operator (IDNO) builds and runs local networks, often on new-build estates, connected to one of the main DNO networks. IDNO MPANs start with distributor IDs outside 10 to 23. If your MPAN isn't recognised, check with your supplier or contact us and we'll help work out who to apply to."
+          }
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/site.css?v=2b1aa4ac">
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
     <style>html{scroll-behavior:smooth;}[id]{scroll-margin-top:6rem;}</style>
@@ -134,18 +165,70 @@
 
       <main class="flex-1">
 
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 md:pt-24 md:pb-12">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6 md:pt-20 md:pb-10">
           <div class="max-w-3xl">
-            <h1 class="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.1] mb-6">UK Distribution Network Operators</h1>
-            <p class="text-xl text-gray-700 leading-relaxed mb-4">Six operator groups cover Great Britain. Which one you deal with is set by geography, not by who supplies the electricity &mdash; and each runs its own submission route, document requirements and response patterns.</p>
-            <p class="text-lg text-gray-600 leading-relaxed">The first two digits of the site's MPAN identify the operator. Use the table below to find yours.</p>
+            <nav aria-label="Breadcrumb" class="mb-6">
+              <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                <li><a href="/" class="hover:text-black transition-colors">Home</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" class="font-medium text-black">Find My DNO</li>
+              </ol>
+            </nav>
+            <h1 class="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.1] mb-6">Find My DNO</h1>
+            <p class="text-xl text-gray-700 leading-relaxed mb-4">Your Distribution Network Operator (DNO) is set by where the property is, not by who supplies the electricity. Six operator groups run the 14 licence areas in Great Britain.</p>
+            <p class="text-lg text-gray-600 leading-relaxed">Enter the MPAN from your electricity bill for an exact answer, or a postcode for an estimate. Once you know your DNO, here's <a href="/dno-letter/" class="font-semibold text-black underline decoration-2 underline-offset-2">how to get your DNO letter</a>.</p>
+          </div>
+        </section>
+
+        <!-- Lookup tool (shown by JS; without JS, the reference table below does the job) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+          <noscript>
+            <div class="max-w-3xl p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <p class="text-gray-700 leading-relaxed">The lookup tool needs JavaScript. You can still find your DNO by hand: take the first two digits of the 13-digit MPAN on your bill and find them in the <a href="#licence-areas" class="font-semibold text-black underline decoration-2 underline-offset-2">table of all 14 licence areas</a>.</p>
+            </div>
+          </noscript>
+
+          <div id="dno-tool" hidden class="max-w-3xl bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-5 sm:p-8">
+            <h2 class="text-2xl font-semibold tracking-tight mb-5">Look up your network operator</h2>
+
+            <div role="tablist" aria-label="Lookup method" class="grid grid-cols-2 gap-2 p-1 rounded-xl border-2 border-black bg-[#fefce8] mb-6">
+              <button type="button" role="tab" id="tab-mpan" aria-controls="panel-mpan" aria-selected="true" class="dno-tab px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors bg-black text-[#84CC16]">MPAN <span class="font-normal">(exact)</span></button>
+              <button type="button" role="tab" id="tab-postcode" aria-controls="panel-postcode" aria-selected="false" tabindex="-1" class="dno-tab px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors text-gray-700 hover:text-black">Postcode <span class="font-normal">(estimate)</span></button>
+            </div>
+
+            <div id="panel-mpan" role="tabpanel" aria-labelledby="tab-mpan">
+              <form id="mpan-form" novalidate>
+                <label for="mpan-input" class="block font-semibold text-sm mb-2">MPAN (the number on your electricity bill)</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input id="mpan-input" name="mpan" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="mpan-help" placeholder="e.g. 16 0000 0000 000" class="flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-black text-base font-mono focus:outline-none focus:ring-4 focus:ring-[#84CC16]">
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Find my DNO</button>
+                </div>
+                <p id="mpan-help" class="mt-3 text-sm text-gray-600 leading-relaxed">Your MPAN is the 13-digit number on your bill, often shown as a group of numbers in the bottom row of the 'MPAN' box. For solar you'll often have a separate export MPAN. Either works.</p>
+                <p class="mt-2 text-xs text-gray-500">The lookup runs in your browser. Your MPAN is not sent or stored anywhere.</p>
+              </form>
+            </div>
+
+            <div id="panel-postcode" role="tabpanel" aria-labelledby="tab-postcode" hidden>
+              <form id="postcode-form" novalidate>
+                <label for="postcode-input" class="block font-semibold text-sm mb-2">Postcode (gives an estimate)</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                  <input id="postcode-input" name="postcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="postcode-help" placeholder="e.g. SO18 5SJ" class="flex-1 min-w-0 px-4 py-3 rounded-xl border-2 border-black text-base uppercase focus:outline-none focus:ring-4 focus:ring-[#84CC16]">
+                  <button type="submit" class="px-6 py-3 rounded-xl bg-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Estimate my DNO</button>
+                </div>
+                <p id="postcode-help" class="mt-3 text-sm text-gray-600 leading-relaxed">Only the first half of the postcode is used. Some areas are split between operators, so you'll see a confidence level and, where needed, more than one candidate.</p>
+              </form>
+            </div>
+
+            <div id="dno-result" aria-live="polite" class="empty:hidden mt-6"></div>
+
+            <p class="mt-6 pt-4 border-t-2 border-gray-100 text-xs text-gray-500 leading-relaxed">DNO names and logos are trademarks of their respective owners and are used only to identify the network operator. Grid Submit is not affiliated with any DNO.</p>
           </div>
         </section>
 
         <section id="operators" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <h2 class="sr-only">The six distribution network operator groups</h2>
+          <h2 class="text-3xl font-semibold tracking-tight mb-6">The six DNO groups</h2>
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="ukpn" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-blue-600" aria-hidden="true" focusable="false"><use href="#i-solar-transmission-circle-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">UK Power Networks</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">UKPN</p>
@@ -154,9 +237,8 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">10, 12, 19</p>
               </div>
-              <!-- TODO: link to /dno/ukpn once the operator page exists -->
             </div>
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="nged" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-green-600" aria-hidden="true" focusable="false"><use href="#i-solar-plug-circle-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">National Grid Electricity Distribution</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">NGED</p>
@@ -165,9 +247,8 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">11, 14, 21, 22</p>
               </div>
-              <!-- TODO: link to /dno/nged once the operator page exists -->
             </div>
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="npg" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-purple-600" aria-hidden="true" focusable="false"><use href="#i-solar-lightbulb-bolt-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">Northern Powergrid</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">NPg</p>
@@ -176,9 +257,8 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">15, 23</p>
               </div>
-              <!-- TODO: link to /dno/npg once the operator page exists -->
             </div>
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="enwl" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-teal-600" aria-hidden="true" focusable="false"><use href="#i-solar-settings-minimalistic-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">Electricity North West</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">ENWL</p>
@@ -187,9 +267,8 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">16</p>
               </div>
-              <!-- TODO: link to /dno/enwl once the operator page exists -->
             </div>
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="spen" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-orange-500" aria-hidden="true" focusable="false"><use href="#i-solar-socket-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">SP Energy Networks</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">SPEN</p>
@@ -198,9 +277,8 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">13, 18</p>
               </div>
-              <!-- TODO: link to /dno/spen once the operator page exists -->
             </div>
-            <div class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div id="ssen" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               <svg class="gs-icon text-4xl mb-4 text-red-600" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-circle-linear"></use></svg>
               <h3 class="font-semibold text-lg tracking-tight mb-1">SSEN</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">SSEN</p>
@@ -209,8 +287,45 @@
                 <p class="text-xs text-gray-500">MPAN distributor ID</p>
                 <p class="font-semibold text-sm">17, 20</p>
               </div>
-              <!-- TODO: link to /dno/ssen once the operator page exists -->
             </div>
+          </div>
+          <p class="mt-6 text-sm text-gray-600">Want to see what each operator sends back? Read our <a href="/dno-letter/#examples" class="font-semibold text-black underline decoration-2 underline-offset-2">real DNO letter examples</a>, one from each group.</p>
+        </section>
+
+        <!-- CONFIRM: check this table against ENA's published distributor ID list before launch (brief item 6). It must match LICENCE_AREAS in /assets/dno.js. -->
+        <section id="licence-areas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="max-w-3xl bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
+            <h2 class="text-2xl font-semibold tracking-tight mb-3">All 14 licence areas</h2>
+            <p class="text-gray-700 leading-relaxed mb-6">The first two digits of the 13-digit MPAN core are the distributor ID. Find yours below.</p>
+            <div class="overflow-x-auto -mx-2 px-2">
+              <table class="w-full min-w-[420px] text-sm text-left">
+                <caption class="sr-only">MPAN distributor IDs, licence areas and DNOs</caption>
+                <thead>
+                  <tr class="border-b-2 border-black">
+                    <th scope="col" class="py-2 pr-4">ID</th>
+                    <th scope="col" class="py-2 pr-4">Licence area</th>
+                    <th scope="col" class="py-2">DNO</th>
+                  </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">10</td><td class="py-2.5 pr-4">Eastern England</td><td class="py-2.5"><a href="#ukpn" class="hover:text-black underline decoration-gray-300 underline-offset-2">UK Power Networks</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">11</td><td class="py-2.5 pr-4">East Midlands</td><td class="py-2.5"><a href="#nged" class="hover:text-black underline decoration-gray-300 underline-offset-2">National Grid Electricity Distribution</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">12</td><td class="py-2.5 pr-4">London</td><td class="py-2.5"><a href="#ukpn" class="hover:text-black underline decoration-gray-300 underline-offset-2">UK Power Networks</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">13</td><td class="py-2.5 pr-4">Merseyside &amp; North Wales</td><td class="py-2.5"><a href="#spen" class="hover:text-black underline decoration-gray-300 underline-offset-2">SP Energy Networks</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">14</td><td class="py-2.5 pr-4">West Midlands</td><td class="py-2.5"><a href="#nged" class="hover:text-black underline decoration-gray-300 underline-offset-2">National Grid Electricity Distribution</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">15</td><td class="py-2.5 pr-4">North East England</td><td class="py-2.5"><a href="#npg" class="hover:text-black underline decoration-gray-300 underline-offset-2">Northern Powergrid</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">16</td><td class="py-2.5 pr-4">North West England</td><td class="py-2.5"><a href="#enwl" class="hover:text-black underline decoration-gray-300 underline-offset-2">Electricity North West</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">17</td><td class="py-2.5 pr-4">North of Scotland</td><td class="py-2.5"><a href="#ssen" class="hover:text-black underline decoration-gray-300 underline-offset-2">SSEN</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">18</td><td class="py-2.5 pr-4">South of Scotland</td><td class="py-2.5"><a href="#spen" class="hover:text-black underline decoration-gray-300 underline-offset-2">SP Energy Networks</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">19</td><td class="py-2.5 pr-4">South East England</td><td class="py-2.5"><a href="#ukpn" class="hover:text-black underline decoration-gray-300 underline-offset-2">UK Power Networks</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">20</td><td class="py-2.5 pr-4">Southern England</td><td class="py-2.5"><a href="#ssen" class="hover:text-black underline decoration-gray-300 underline-offset-2">SSEN</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">21</td><td class="py-2.5 pr-4">South Wales</td><td class="py-2.5"><a href="#nged" class="hover:text-black underline decoration-gray-300 underline-offset-2">National Grid Electricity Distribution</a></td></tr>
+                  <tr class="border-b border-gray-200"><td class="py-2.5 pr-4 font-mono font-semibold text-black">22</td><td class="py-2.5 pr-4">South West England</td><td class="py-2.5"><a href="#nged" class="hover:text-black underline decoration-gray-300 underline-offset-2">National Grid Electricity Distribution</a></td></tr>
+                  <tr><td class="py-2.5 pr-4 font-mono font-semibold text-black">23</td><td class="py-2.5 pr-4">Yorkshire</td><td class="py-2.5"><a href="#npg" class="hover:text-black underline decoration-gray-300 underline-offset-2">Northern Powergrid</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-4 text-sm text-gray-600">A distributor ID outside 10 to 23 usually means an independent network operator (IDNO). See the <a href="#faq" class="font-semibold text-black underline decoration-2 underline-offset-2">FAQ below</a>.</p>
           </div>
         </section>
 
@@ -228,19 +343,48 @@
           </div>
         </section>
 
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div class="max-w-3xl mx-auto space-y-8">
-            <div class="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-8">
-              <h2 class="text-2xl font-semibold tracking-tight mb-4">Finding your DNO from the MPAN</h2>
+        <section id="faq" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="max-w-3xl space-y-6">
+            <h2 class="text-3xl font-semibold tracking-tight">Finding your DNO: questions</h2>
+
+            <div class="p-6 rounded-xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 class="font-semibold text-lg tracking-tight mb-3">How do I find my DNO?</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">Look at the MPAN on your electricity bill. The first two digits of the 13-digit core number are the distributor ID, which identifies the licence area and so the DNO. Enter it in the tool above for an exact answer. If you don't have a bill to hand, the postcode tab gives an estimate with a confidence level.</p>
+            </div>
+
+            <div class="p-6 rounded-xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 class="font-semibold text-lg tracking-tight mb-3">Where is my MPAN?</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">On your electricity bill, usually in a box labelled MPAN or Supply Number. The full MPAN has 21 digits over two rows; the 13-digit core is the bottom row. Your supplier can also tell you it. For solar you will often have a separate <a href="/blog/what-is-an-export-number-solar/" class="font-semibold text-black underline decoration-2 underline-offset-2">export MPAN</a> as well.</p>
+            </div>
+
+            <div class="p-6 rounded-xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 class="font-semibold text-lg tracking-tight mb-3">Does my export MPAN have the same DNO?</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">Yes. An export MPAN carries the same distributor ID as the import MPAN at the same property, so either number gives the same answer. Use whichever is easier to find. Both identify the local network the property is connected to, whichever energy supplier buys the exported electricity.</p>
+            </div>
+
+            <div class="p-6 rounded-xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 class="font-semibold text-lg tracking-tight mb-3">What if my postcode is on a boundary?</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">Some postcode areas are split between two or more DNOs, so a postcode lookup can only give an estimate. The tool shows every likely operator with a confidence level. The MPAN is exact, so use it to confirm before submitting anything: an application sent to the wrong DNO tends to sit unanswered rather than bounce back.</p>
+            </div>
+
+            <div class="p-6 rounded-xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <h3 class="font-semibold text-lg tracking-tight mb-3">What is an IDNO?</h3>
+              <p class="text-gray-600 leading-relaxed text-sm">An independent distribution network operator (IDNO) builds and runs local networks, often on new-build estates, connected to one of the main DNO networks. IDNO MPANs start with distributor IDs outside 10 to 23. If your MPAN isn't recognised, check with your supplier or <a href="/contact/" class="font-semibold text-black underline decoration-2 underline-offset-2">contact us</a> and we'll help work out who to apply to.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div class="max-w-3xl space-y-8">
+            <div class="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
+              <h2 class="text-2xl font-semibold tracking-tight mb-4">Why the right DNO matters</h2>
               <div class="space-y-4 text-gray-700 leading-relaxed">
-                <p>The MPAN &mdash; the supply number on the customer's electricity bill &mdash; opens with a two digit distributor ID. That's the operator, regardless of which supplier the customer buys from.</p>
-                <p>Getting this right matters because submitting to the wrong operator doesn't produce an error, it produces silence. The application sits in a queue belonging to someone who isn't responsible for the site.</p>
+                <p>Submitting to the wrong operator doesn't produce an error, it produces silence. The application sits in a queue belonging to someone who isn't responsible for the site.</p>
+                <p>Once you're sure of the operator, the next step is a <a href="/g98-notification/" class="font-semibold text-black underline decoration-2 underline-offset-2">G98 notification</a> or a <a href="/g99-application/" class="font-semibold text-black underline decoration-2 underline-offset-2">G99 application</a>, and in time a <a href="/dno-letter/" class="font-semibold text-black underline decoration-2 underline-offset-2">DNO approval letter</a> for the customer's energy supplier.</p>
               </div>
             </div>
 
-            <!-- TODO: expand — per-operator sub-pages under /dno/<slug>, then add BreadcrumbList schema -->
-
-            <div class="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-8">
+            <div class="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
               <h2 class="text-2xl font-semibold tracking-tight mb-4">We submit to all six</h2>
               <div class="space-y-4 text-gray-700 leading-relaxed">
                 <p>Each operator runs its own portal, its own forms and its own quirks. Some accept email. Some require a per-user account login. Some time out and lose your entry if you take too long over the technical section.</p>
@@ -251,10 +395,13 @@
         </section>
 
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pb-24">
-          <div class="bg-[#84CC16] rounded-3xl p-12 md:p-16 text-center border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
-            <h2 class="text-4xl md:text-5xl font-semibold tracking-tight mb-6">Not sure which operator covers your site?</h2>
-            <p class="text-xl mb-8 max-w-2xl mx-auto text-black/80 font-medium">Send us the MPAN and we'll tell you &mdash; then handle the submission.</p>
-            <a class="inline-block px-8 py-4 text-base rounded-xl bg-black text-[#84CC16] hover:bg-gray-900 transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/dno-project-submission/">Submit an Application</a>
+          <div class="bg-[#84CC16] rounded-3xl p-8 sm:p-12 md:p-16 text-center border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">Installer? Don't chase DNOs yourself.</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto text-black/80 font-medium">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <a class="inline-block px-8 py-4 text-base rounded-xl bg-black text-[#84CC16] hover:bg-gray-900 transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/pricing/">See pricing</a>
+              <a class="inline-block px-8 py-4 text-base rounded-xl bg-white text-black transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/contact/">Talk to us</a>
+            </div>
           </div>
         </section>
 
@@ -306,4 +453,138 @@
 
     </div>
   <script>document.querySelectorAll('[data-current-year]').forEach((el)=>{el.textContent=String(new Date().getFullYear());});</script>
+  <script src="/assets/dno.js?v=356c6768"></script>
+  <script>
+  // Find My DNO. Everything runs here in the browser: the MPAN or postcode is
+  // never sent, logged or stored. Analytics records only the resulting DNO slug.
+  (function () {
+    var D = window.GS_DNO;
+    var tool = document.getElementById('dno-tool');
+    if (!D || !tool) return;
+    tool.hidden = false;
+
+    var tabs = [document.getElementById('tab-mpan'), document.getElementById('tab-postcode')];
+    var panels = [document.getElementById('panel-mpan'), document.getElementById('panel-postcode')];
+    var out = document.getElementById('dno-result');
+    var ON = ['bg-black', 'text-[#84CC16]'];
+    var OFF = ['text-gray-700', 'hover:text-black'];
+
+    function selectTab(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        ON.forEach(function (c) { t.classList.toggle(c, on); });
+        OFF.forEach(function (c) { t.classList.toggle(c, !on); });
+        panels[j].hidden = !on;
+      });
+      out.innerHTML = '';
+      if (focus) panels[i].querySelector('input').focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { selectTab(i, false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var n = (i + 1) % 2;
+          tabs[n].focus();
+          selectTab(n, false);
+        }
+      });
+    });
+
+    function track(mode, slug) {
+      try { if (window.plausible) window.plausible('DNO Lookup', { props: { mode: mode, dno: slug } }); } catch (e) {}
+    }
+
+    var BADGE_TILE = 'h-14 px-4 min-w-[96px] rounded-xl border-2 border-black bg-[#fefce8] flex items-center justify-center font-bold text-lg tracking-tight';
+    function logo(c) {
+      if (D.DNO_LOGOS.indexOf(c.slug) !== -1) {
+        return '<img src="/assets/dno/' + c.slug + '.svg" alt="' + c.name + ' logo" width="160" height="56" class="h-14 w-auto max-w-[160px] object-contain" data-short="' + c.short + '">';
+      }
+      return '<div class="' + BADGE_TILE + '" aria-hidden="true">' + c.short + '</div>';
+    }
+    // A logo listed in DNO_LOGOS but missing on disk falls back to the text tile.
+    out.addEventListener('error', function (e) {
+      var img = e.target;
+      if (img.tagName !== 'IMG' || !img.dataset.short) return;
+      var tile = document.createElement('div');
+      tile.className = BADGE_TILE;
+      tile.setAttribute('aria-hidden', 'true');
+      tile.textContent = img.dataset.short;
+      img.replaceWith(tile);
+    }, true);
+
+    var BADGES = {
+      exact: ['bg-[#84CC16]', 'Exact: from your MPAN'],
+      high: ['bg-lime-200', 'Estimate: high confidence'],
+      medium: ['bg-amber-200', 'Estimate: medium confidence'],
+      low: ['bg-orange-200', 'Estimate: low confidence'],
+    };
+    function badge(kind) {
+      var b = BADGES[kind];
+      return '<span class="inline-block px-3 py-1 ' + b[0] + ' border-2 border-black rounded-full text-xs font-semibold">' + b[1] + '</span>';
+    }
+
+    function card(c, compact) {
+      return '<div class="p-5 rounded-2xl border-2 border-black bg-white flex flex-col gap-4">' +
+        '<div class="flex items-center gap-4 flex-wrap">' + logo(c) +
+          '<div class="min-w-0"><p class="font-semibold text-lg tracking-tight leading-snug">' + c.name + '</p>' +
+          '<p class="text-sm text-gray-600">' + c.area + ' licence area (ID ' + c.id + ')</p></div></div>' +
+        '<div class="flex flex-col ' + (compact ? '' : 'sm:flex-row sm:flex-wrap sm:gap-x-6 ') + 'gap-2 text-sm">' +
+          '<a href="' + c.href + '" class="font-semibold text-black underline decoration-2 underline-offset-2">See how ' + c.short + ' applications work &rarr;</a>' +
+          '<a href="' + c.url + '" target="_blank" rel="noopener noreferrer" class="font-semibold text-black underline decoration-2 underline-offset-2">Official ' + c.short + ' connections site &#8599;<span class="sr-only"> (opens in a new tab)</span></a>' +
+        '</div></div>';
+    }
+
+    var CTA = '<div class="mt-4 p-5 rounded-2xl border-2 border-black bg-[#84CC16]">' +
+      '<p class="font-semibold tracking-tight mb-1">Installer? Don\'t chase DNOs yourself.</p>' +
+      '<p class="text-sm text-black/80 mb-4">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>' +
+      '<div class="flex flex-wrap gap-3">' +
+        '<a href="/pricing/" class="inline-block px-5 py-2.5 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black">See pricing</a>' +
+        '<a href="/contact/" class="inline-block px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black">Talk to us</a>' +
+      '</div></div>';
+
+    function error(msg, withContact) {
+      out.innerHTML = '<div role="alert" class="p-4 rounded-xl border-2 border-black bg-red-50 text-sm text-red-900 leading-relaxed">' + msg +
+        (withContact ? ' <a href="/contact/" class="font-semibold underline">Contact us</a>.' : '') + '</div>';
+    }
+
+    document.getElementById('mpan-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = D.lookupMpan(document.getElementById('mpan-input').value);
+      if (!r.ok) {
+        error(r.message, r.reason === 'unknown-id');
+        track('mpan', r.reason === 'unknown-id' ? 'unknown' : 'invalid');
+        return;
+      }
+      out.innerHTML = '<div class="mb-3">' + badge('exact') + '</div>' + card(r.result, false) + CTA;
+      track('mpan', r.result.slug);
+    });
+
+    document.getElementById('postcode-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = D.lookupPostcode(document.getElementById('postcode-input').value);
+      if (!r.ok) { error(r.message, false); track('postcode', 'invalid'); return; }
+      var multi = r.candidates.length > 1;
+      // r.outward is regex-validated ([A-Z0-9] only), so safe to insert.
+      var html = '<div class="mb-3 flex flex-wrap items-center gap-2">' + badge(r.confidence) +
+        '<span class="text-sm text-gray-600">for ' + r.outward + '</span></div>';
+      if (multi) {
+        html += '<p class="text-sm text-gray-700 mb-3">This postcode area is split between network operators. The most likely is shown first.</p>' +
+          '<div class="grid sm:grid-cols-2 gap-4">' + r.candidates.map(function (c) { return card(c, true); }).join('') + '</div>' +
+          '<div class="mt-4 p-4 rounded-xl border-2 border-black bg-[#fefce8] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">' +
+            '<p class="text-sm font-semibold">Not sure? Use your MPAN for an exact answer.</p>' +
+            '<button type="button" data-switch-mpan class="px-4 py-2 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shrink-0">Use my MPAN</button></div>';
+      } else {
+        html += card(r.candidates[0], false);
+      }
+      html += '<p class="mt-3 text-sm text-gray-600">Postcodes can straddle network boundaries. Confirm with your MPAN.</p>' + CTA;
+      out.innerHTML = html;
+      var sw = out.querySelector('[data-switch-mpan]');
+      if (sw) sw.addEventListener('click', function () { selectTab(0, true); });
+      track('postcode', multi ? 'split' : r.candidates[0].slug);
+    });
+  })();
+  </script>
   </body></html>

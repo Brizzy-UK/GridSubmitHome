@@ -6,8 +6,10 @@
   "scripts": {
     "build:css": "tailwindcss -i build/tailwind.src.css -o assets/site.css --minify && node build/rewrite-head.mjs",
     "build:icons": "node build/inline-icons.mjs",
-    "build:site": "npm run build:icons && npm run build:css",
-    "watch:css": "tailwindcss -i build/tailwind.src.css -o assets/site.css --watch"
+    "build:site": "npm run build:icons && npm run build:links && npm run build:css",
+    "watch:css": "tailwindcss -i build/tailwind.src.css -o assets/site.css --watch",
+    "build:links": "node build/dno-links.mjs",
+    "test:dno": "node --test build/dno-lookup.test.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^0.10.4",

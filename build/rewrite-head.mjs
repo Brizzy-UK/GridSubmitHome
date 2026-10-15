@@ -29,6 +29,9 @@ const css = await readFile(path.join(ROOT, 'assets', 'site.css'), 'utf8');
 const v = createHash('sha256').update(css).digest('hex').slice(0, 8);
 const STYLESHEET = `<link rel="stylesheet" href="/assets/site.css?v=${v}">`;
 
+const dnoJs = await readFile(path.join(ROOT, 'assets', 'dno.js'), 'utf8');
+const dnoV = createHash('sha256').update(dnoJs).digest('hex').slice(0, 8);
+
 const PIXEL_ID = '1566376114909873';
 const DEFERRED_PIXEL = `  <!-- Meta Pixel Code -->
   <script>
@@ -71,6 +74,12 @@ for (const file of await htmlFiles(ROOT)) {
   html = html.replace(
     /<link rel="stylesheet" href="\/assets\/site\.css\?v=[0-9a-f]+">/g,
     STYLESHEET
+  );
+
+  // Same cache-busting for the shared DNO lookup script (assets/* is immutable).
+  html = html.replace(
+    /<script src="\/assets\/dno\.js(?:\?v=[0-9a-f]+)?"/g,
+    `<script src="/assets/dno.js?v=${dnoV}"`
   );
 
   // Iconify runtime + its per-icon styling are no longer needed.

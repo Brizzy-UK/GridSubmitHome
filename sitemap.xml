@@ -4,7 +4,7 @@
   <!-- Core Pages -->
   <url>
     <loc>https://www.gridsubmit.co.uk/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -18,35 +18,42 @@
 
   <url>
     <loc>https://www.gridsubmit.co.uk/dno-application-support/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/solar-dno-application/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/g99-application/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/g98-notification/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/dno/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.gridsubmit.co.uk/dno-letter/</loc>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -103,28 +110,28 @@
 
   <url>
     <loc>https://www.gridsubmit.co.uk/blog/connecting-solar-panels-to-the-grid/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/blog/what-is-a-dno-application/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/blog/what-is-an-export-number-solar/</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://www.gridsubmit.co.uk/blog/when-to-submit-a-dno-application/</loc>
-    <lastmod>2026-08-06</lastmod>
+    <lastmod>2026-10-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
