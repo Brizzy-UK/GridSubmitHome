@@ -34,7 +34,7 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=13841b7d">
+    <link rel="stylesheet" href="/assets/site.css?v=f2aabd36">
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
   <!-- Meta Pixel Code -->
@@ -188,15 +188,21 @@
                       <input type="text" id="ct-name" name="name" required placeholder="e.g. James Smith" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
                     </div>
                     <div>
-                      <label class="block text-sm font-semibold mb-2" for="ct-contact">Email or phone</label>
-                      <input type="text" id="ct-contact" name="contact" required placeholder="email@example.com or 07700..." class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                      <label class="block text-sm font-semibold mb-2" for="ct-email">Email</label>
+                      <input type="email" id="ct-email" name="email" required autocomplete="email" placeholder="email@example.com" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
                     </div>
                   </div>
                   <div class="grid sm:grid-cols-2 gap-5">
                     <div>
+                      <label class="block text-sm font-semibold mb-2" for="ct-phone">Phone number</label>
+                      <input type="tel" id="ct-phone" name="phone" required autocomplete="tel" placeholder="07700 900000" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                    </div>
+                    <div>
                       <label class="block text-sm font-semibold mb-2" for="ct-postcode">Installation postcode <span class="font-normal text-gray-500">(optional)</span></label>
                       <input type="text" id="ct-postcode" name="postcode" placeholder="e.g. SO18 5SJ" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
                     </div>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-5">
                     <div>
                       <label class="block text-sm font-semibold mb-2" for="ct-installation">Installation type <span class="font-normal text-gray-500">(optional)</span></label>
                       <select id="ct-installation" name="installation_type" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow appearance-none">
@@ -309,7 +315,8 @@
           const payload = {
             formType: 'contact-enquiry',
             name: document.getElementById('ct-name').value.trim(),
-            contact: document.getElementById('ct-contact').value.trim(),
+            email: document.getElementById('ct-email').value.trim(),
+            phone: document.getElementById('ct-phone').value.trim(),
             postcode: document.getElementById('ct-postcode').value.trim(),
             installationType: document.getElementById('ct-installation').value,
           };

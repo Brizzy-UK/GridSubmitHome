@@ -94,7 +94,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=13841b7d">
+    <link rel="stylesheet" href="/assets/site.css?v=f2aabd36">
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
     <style>html{scroll-behavior:smooth;}[id]{scroll-margin-top:6rem;}</style>
@@ -204,7 +204,6 @@
                   <button type="submit" class="px-6 py-3 rounded-xl bg-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Find my DNO</button>
                 </div>
                 <p id="mpan-help" class="mt-3 text-sm text-gray-600 leading-relaxed">Your MPAN is the 13-digit number on your bill, often shown as a group of numbers in the bottom row of the 'MPAN' box. For solar you'll often have a separate export MPAN. Either works.</p>
-                <p class="mt-2 text-xs text-gray-500">The lookup runs in your browser. Your MPAN is not sent or stored anywhere.</p>
               </form>
             </div>
 
@@ -219,9 +218,82 @@
               </form>
             </div>
 
+            <p class="mt-4 text-xs text-gray-500">We keep a record of the MPAN or postcode you enter so we can improve this tool. It isn't linked to your name or contact details. See our <a href="/privacy/" class="underline hover:text-black">privacy policy</a>.</p>
+
             <div id="dno-result" aria-live="polite" class="empty:hidden mt-6"></div>
 
             <p class="mt-6 pt-4 border-t-2 border-gray-100 text-xs text-gray-500 leading-relaxed">DNO names and logos are trademarks of their respective owners and are used only to identify the network operator. Grid Submit is not affiliated with any DNO.</p>
+          </div>
+        </section>
+
+        <!-- DNO letter help: homeowner enquiry + installer submission -->
+        <section id="get-dno-letter" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-24">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-3">Do you need a DNO approval letter?</h2>
+          <p class="text-lg text-gray-600 mb-8 max-w-2xl">Tell us whether you're a homeowner or an installer and we'll take it from there.</p>
+          <div class="grid lg:grid-cols-2 gap-6 items-start">
+
+            <div class="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-lg border-2 border-black bg-[#fefce8] text-xs font-bold uppercase tracking-wide mb-4">Homeowner</span>
+              <h3 class="text-2xl font-semibold tracking-tight mb-2">Let's discuss your options</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">Whether you installed the system yourself (DIY) or your installer hasn't given you a DNO letter, we can help you get one. Leave your details and we'll be in touch.</p>
+              <div id="hl-success" class="hidden p-5 rounded-xl border-2 border-black bg-[#84CC16]">
+                <p class="font-semibold mb-1">Thanks, we've got your details.</p>
+                <p class="text-sm text-black/80">We'll call or email you shortly to talk through your options.</p>
+              </div>
+              <div id="hl-error" role="alert" class="hidden mb-4 p-4 border-2 border-red-500 bg-red-50 rounded-xl text-sm text-red-700"></div>
+              <form id="hl-form" class="space-y-4" data-page="/dno/">
+                <div>
+                  <label class="block text-sm font-semibold mb-2" for="hl-name">Your name</label>
+                  <input type="text" id="hl-name" name="name" required autocomplete="name" placeholder="e.g. James Smith" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-email">Email</label>
+                    <input type="email" id="hl-email" name="email" required autocomplete="email" placeholder="email@example.com" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-phone">Phone number</label>
+                    <input type="tel" id="hl-phone" name="phone" required autocomplete="tel" placeholder="07700 900000" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-situation">Your situation</label>
+                    <select id="hl-situation" name="situation" required class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow appearance-none">
+                      <option value="">Select...</option>
+                      <option>I installed it myself (DIY)</option>
+                      <option>My installer hasn't provided a DNO letter</option>
+                      <option>Something else</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-postcode">Postcode <span class="font-normal text-gray-500">(optional)</span></label>
+                    <input type="text" id="hl-postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. SO18 5SJ" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow uppercase">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2" for="hl-notes">Anything else? <span class="font-normal text-gray-500">(optional)</span></label>
+                  <textarea id="hl-notes" name="notes" rows="3" placeholder="e.g. 4kW solar and a battery, installed in 2024" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow"></textarea>
+                </div>
+                <button type="submit" class="w-full px-6 py-3.5 rounded-xl bg-black text-[#84CC16] font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Discuss my options</button>
+              </form>
+            </div>
+
+            <div class="bg-[#84CC16] rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-lg border-2 border-black bg-black text-[#84CC16] text-xs font-bold uppercase tracking-wide mb-4">Installer</span>
+              <h3 class="text-2xl font-semibold tracking-tight mb-2">Start your DNO application</h3>
+              <p class="text-black/80 leading-relaxed mb-6">We turn your application around within <strong>24 hours of submission</strong>. Send us the job and we prepare it, submit it to the right DNO, chase it, and send you the DNO letter when it arrives.</p>
+              <ul class="space-y-2 mb-8 text-sm font-medium">
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>G98 notifications and G99 applications</li>
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>Every UK network operator</li>
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>Flat fee per job, export MPAN chased</li>
+              </ul>
+              <div class="flex flex-wrap gap-3">
+                <a href="/dno-project-submission/" class="inline-block px-6 py-3.5 rounded-xl bg-black text-[#84CC16] font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Start an application</a>
+                <a href="/pricing/" class="inline-block px-6 py-3.5 rounded-xl bg-white text-black font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">See pricing</a>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -229,7 +301,7 @@
           <h2 class="text-3xl font-semibold tracking-tight mb-6">The six DNO groups</h2>
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             <div id="ukpn" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-blue-600" aria-hidden="true" focusable="false"><use href="#i-solar-transmission-circle-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/ukpn.png" alt="UK Power Networks logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">UK Power Networks</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">UKPN</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">London, South East and East of England</p>
@@ -239,7 +311,7 @@
               </div>
             </div>
             <div id="nged" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-green-600" aria-hidden="true" focusable="false"><use href="#i-solar-plug-circle-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/nged.png" alt="National Grid logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">National Grid Electricity Distribution</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">NGED</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">Midlands, South West and South Wales</p>
@@ -249,7 +321,7 @@
               </div>
             </div>
             <div id="npg" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-purple-600" aria-hidden="true" focusable="false"><use href="#i-solar-lightbulb-bolt-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/npg.png" alt="Northern Powergrid logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">Northern Powergrid</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">NPg</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">North East, Yorkshire and North Lincolnshire</p>
@@ -259,7 +331,7 @@
               </div>
             </div>
             <div id="enwl" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-teal-600" aria-hidden="true" focusable="false"><use href="#i-solar-settings-minimalistic-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/enwl.png" alt="Electricity North West logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">Electricity North West</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">ENWL</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">North West England</p>
@@ -269,7 +341,7 @@
               </div>
             </div>
             <div id="spen" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-orange-500" aria-hidden="true" focusable="false"><use href="#i-solar-socket-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/spen.png" alt="SP Energy Networks logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain brightness-0 invert"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">SP Energy Networks</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">SPEN</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">Merseyside, North Wales, Central and Southern Scotland</p>
@@ -279,7 +351,7 @@
               </div>
             </div>
             <div id="ssen" class="p-6 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-4xl mb-4 text-red-600" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-circle-linear"></use></svg>
+              <div class="h-14 w-40 mb-4 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/ssen.png" alt="SSEN logo" width="120" height="40" loading="lazy" class="h-9 w-auto max-w-full object-contain"></div>
               <h3 class="font-semibold text-lg tracking-tight mb-1">SSEN</h3>
               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">SSEN</p>
               <p class="text-sm text-gray-600 leading-relaxed mb-4">Southern England and North Scotland</p>
@@ -329,17 +401,65 @@
           </div>
         </section>
 
-        <!-- TODO: turnaround times by operator.
-             Populate from dno-turnaround-stats.mjs once it has run.
-             Use MEDIAN, not mean. Do not publish a per-operator figure on a sample under ~10. -->
-        <section id="turnaround" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div class="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-10 md:p-16 max-w-3xl mx-auto text-center">
-            <div class="w-16 h-16 bg-[#84CC16] border-2 border-black rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <svg class="gs-icon text-black text-3xl" aria-hidden="true" focusable="false"><use href="#i-solar-chart-square-linear"></use></svg>
-            </div>
-            <h2 class="text-3xl font-semibold tracking-tight mb-4">Turnaround times by operator</h2>
-            <p class="text-gray-600 leading-relaxed mb-6">We're compiling median approval times per operator from our own submission records. Rather than publish round numbers we can't stand behind, this section stays empty until the sample is large enough to be honest about.</p>
-            <p class="text-sm text-gray-500">In the meantime: G98 has no waiting period, and G99 commonly runs up to 45 working days for the operator's response.</p>
+        <!-- Turnaround times: G99 connection-approval medians per DNO from the
+             27 Nov 2026 lead-time report (Option B: 210 G99 applications that have
+             reached Awaiting Commissioning or later), minus 5 days for time spent
+             waiting on installer/customer paperwork, rounded up. -->
+        <section id="turnaround" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
+          <div class="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 sm:p-10 md:p-12 max-w-4xl mx-auto">
+            <h2 class="text-3xl font-semibold tracking-tight mb-3">Turnaround times by operator</h2>
+            <p class="text-gray-600 leading-relaxed mb-8">Typical days from submitting a G99 application to the DNO's approval, based on 210 G99 applications we've submitted in 2026. Figures are medians and leave out typical time spent waiting on installer paperwork.</p>
+            <ul class="space-y-5">
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/npg.png" alt="Northern Powergrid logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">Northern Powergrid</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">6 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:25%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">6 days</span>
+              </li>
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/nged.png" alt="National Grid logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">National Grid</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">9 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:38%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">9 days</span>
+              </li>
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/enwl.png" alt="Electricity North West logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">Electricity North West</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">16 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:67%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">16 days</span>
+              </li>
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/ukpn.png" alt="UK Power Networks logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">UK Power Networks</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">21 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:88%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">21 days</span>
+              </li>
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/spen.png" alt="SP Energy Networks logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain brightness-0 invert"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">SP Energy Networks</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">21 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:88%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">21 days</span>
+              </li>
+              <li class="grid grid-cols-[112px_1fr] sm:grid-cols-[132px_1fr_auto] items-center gap-x-4 gap-y-2">
+                <div class="h-12 rounded-xl border-2 border-black bg-gray-900 flex items-center justify-center px-3"><img src="/assets/dno/ssen.png" alt="SSEN logo" width="120" height="40" loading="lazy" class="h-8 w-auto max-w-full object-contain"></div>
+                <div class="min-w-0">
+                  <div class="flex items-baseline justify-between gap-3 mb-1.5"><span class="font-semibold text-sm truncate">SSEN</span><span class="sm:hidden font-semibold text-sm whitespace-nowrap">24 days</span></div>
+                  <div class="h-3 rounded-full border-2 border-black bg-[#fefce8] overflow-hidden"><div class="h-full bg-[#84CC16]" style="width:100%"></div></div>
+                </div>
+                <span class="hidden sm:block text-lg font-semibold tracking-tight whitespace-nowrap w-20 text-right">24 days</span>
+              </li>
+            </ul>
+            <p class="mt-8 pt-6 border-t-2 border-gray-100 text-sm text-gray-500 leading-relaxed">G98 has no approval wait: you notify the DNO within 28 days of commissioning. G99 timings vary with network capacity, system size and export limitation, so treat these as a guide, not a guarantee.</p>
           </div>
         </section>
 
@@ -397,10 +517,10 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pb-24">
           <div class="bg-[#84CC16] rounded-3xl p-8 sm:p-12 md:p-16 text-center border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-6">Installer? Don't chase DNOs yourself.</h2>
-            <p class="text-xl mb-8 max-w-2xl mx-auto text-black/80 font-medium">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>
+            <p class="text-xl mb-8 max-w-2xl mx-auto text-black/80 font-medium">We turn your application around within 24 hours of submission, chase the DNO, and send you the DNO letter when it arrives.</p>
             <div class="flex flex-wrap justify-center gap-4">
-              <a class="inline-block px-8 py-4 text-base rounded-xl bg-black text-[#84CC16] hover:bg-gray-900 transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/pricing/">See pricing</a>
-              <a class="inline-block px-8 py-4 text-base rounded-xl bg-white text-black transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/contact/">Talk to us</a>
+              <a class="inline-block px-8 py-4 text-base rounded-xl bg-black text-[#84CC16] hover:bg-gray-900 transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/dno-project-submission/">Start an application</a>
+              <a class="inline-block px-8 py-4 text-base rounded-xl bg-white text-black transition-all font-semibold border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" href="/pricing/">See pricing</a>
             </div>
           </div>
         </section>
@@ -455,8 +575,9 @@
   <script>document.querySelectorAll('[data-current-year]').forEach((el)=>{el.textContent=String(new Date().getFullYear());});</script>
   <script src="/assets/dno.js?v=6186b9d9"></script>
   <script>
-  // Find My DNO. Everything runs here in the browser: the MPAN or postcode is
-  // never sent, logged or stored. Analytics records only the resulting DNO slug.
+  // Find My DNO. The lookup itself runs here in the browser. Each MPAN or
+  // postcode entered is also logged to /api/dno-lookup/ (no contact details)
+  // for the daily #findmydno-website Slack summary; see the privacy policy.
   (function () {
     var D = window.GS_DNO;
     var tool = document.getElementById('dno-tool');
@@ -493,8 +614,22 @@
       });
     });
 
-    function track(mode, slug) {
+    var leadForm = document.getElementById('hl-form');
+    function track(mode, slug, input, confidence) {
       try { if (window.plausible) window.plausible('DNO Lookup', { props: { mode: mode, dno: slug } }); } catch (e) {}
+      if (leadForm && D.DNOS[slug]) leadForm.dataset.dno = D.DNOS[slug].name;
+      if (mode === 'postcode' && slug !== 'invalid') {
+        var pc = document.getElementById('hl-postcode');
+        if (pc && !pc.value) pc.value = String(input).trim().toUpperCase();
+      }
+      try {
+        fetch('/api/dno-lookup/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: mode, input: input, result: slug, confidence: confidence || null, page: location.pathname }),
+          keepalive: true,
+        }).catch(function () {});
+      } catch (e) {}
     }
 
     var BADGE_TILE = 'h-14 px-4 min-w-[96px] rounded-xl border-2 border-black bg-[#fefce8] flex items-center justify-center font-bold text-lg tracking-tight';
@@ -541,11 +676,11 @@
     }
 
     var CTA = '<div class="mt-4 p-5 rounded-2xl border-2 border-black bg-[#84CC16]">' +
-      '<p class="font-semibold tracking-tight mb-1">Installer? Don\'t chase DNOs yourself.</p>' +
-      '<p class="text-sm text-black/80 mb-4">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>' +
+      '<p class="font-semibold tracking-tight mb-1">Need a DNO approval letter?</p>' +
+      '<p class="text-sm text-black/80 mb-4">Installers: we turn applications around within 24 hours of submission. Homeowners: we can talk you through your options.</p>' +
       '<div class="flex flex-wrap gap-3">' +
-        '<a href="/pricing/" class="inline-block px-5 py-2.5 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black">See pricing</a>' +
-        '<a href="/contact/" class="inline-block px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black">Talk to us</a>' +
+        '<a href="/dno-project-submission/" class="inline-block px-5 py-2.5 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black">Installer: start an application</a>' +
+        '<a href="#get-dno-letter" class="inline-block px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black">Homeowner: get help</a>' +
       '</div></div>';
 
     function error(msg, withContact) {
@@ -555,20 +690,22 @@
 
     document.getElementById('mpan-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      var r = D.lookupMpan(document.getElementById('mpan-input').value);
+      var mpanValue = document.getElementById('mpan-input').value;
+      var r = D.lookupMpan(mpanValue);
       if (!r.ok) {
         error(r.message, r.reason === 'unknown-id');
-        track('mpan', r.reason === 'unknown-id' ? 'unknown' : 'invalid');
+        track('mpan', r.reason === 'unknown-id' ? 'unknown' : 'invalid', mpanValue);
         return;
       }
       out.innerHTML = '<div class="mb-3">' + badge('exact') + '</div>' + card(r.result, false) + CTA;
-      track('mpan', r.result.slug);
+      track('mpan', r.result.slug, mpanValue, 'exact');
     });
 
     document.getElementById('postcode-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      var r = D.lookupPostcode(document.getElementById('postcode-input').value);
-      if (!r.ok) { error(r.message, false); track('postcode', 'invalid'); return; }
+      var postcodeValue = document.getElementById('postcode-input').value;
+      var r = D.lookupPostcode(postcodeValue);
+      if (!r.ok) { error(r.message, false); track('postcode', 'invalid', postcodeValue); return; }
       var multi = r.candidates.length > 1;
       // r.outward is regex-validated ([A-Z0-9] only), so safe to insert.
       var html = '<div class="mb-3 flex flex-wrap items-center gap-2">' + badge(r.confidence) +
@@ -586,7 +723,47 @@
       out.innerHTML = html;
       var sw = out.querySelector('[data-switch-mpan]');
       if (sw) sw.addEventListener('click', function () { selectTab(0, true); });
-      track('postcode', multi ? 'split' : r.candidates[0].slug);
+      track('postcode', multi ? 'split' : r.candidates[0].slug, postcodeValue, r.confidence);
+    });
+  })();
+  </script>
+  <script>
+  // Homeowner "Do you need a DNO approval letter?" form -> /api/submit/.
+  (function () {
+    var form = document.getElementById('hl-form');
+    if (!form) return;
+    var success = document.getElementById('hl-success');
+    var errorBox = document.getElementById('hl-error');
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        var payload = {
+          formType: 'homeowner-dno-letter',
+          name: document.getElementById('hl-name').value.trim(),
+          email: document.getElementById('hl-email').value.trim(),
+          phone: document.getElementById('hl-phone').value.trim(),
+          situation: document.getElementById('hl-situation').value,
+          postcode: document.getElementById('hl-postcode').value.trim(),
+          notes: document.getElementById('hl-notes').value.trim(),
+          dno: form.dataset.dno || '',
+          sourcePage: form.dataset.page,
+        };
+        var res = await fetch('/api/submit/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        try { if (window.plausible) window.plausible('Homeowner DNO Letter Enquiry', { props: { page: form.dataset.page } }); } catch (err) {}
+      } catch (err) {
+        errorBox.textContent = err.message || 'Failed to send. Please try again.';
+        errorBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Discuss my options';
+      }
     });
   })();
   </script>

@@ -103,6 +103,10 @@ export default async function handler(req, res) {
     notes,
     attachments = [],
 
+    // homeowner-dno-letter fields
+    situation,
+    sourcePage,
+
     // installer-lead fields
     mcsRegistered,
     installCompleted,
@@ -166,6 +170,7 @@ export default async function handler(req, res) {
   const isCallbackRequest = formType === 'callback-request';
   const isContactEnquiry = formType === 'contact-enquiry';
   const isInstallerLead = formType === 'installer-lead';
+  const isHomeownerLetter = formType === 'homeowner-dno-letter';
   const contactValue = (contact || '').trim();
   const contactLooksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactValue);
   const applicantName = (name || `${installerFirstName || ''} ${installerLastName || ''}`.trim() || installerCompanyName || '').trim();
@@ -202,15 +207,15 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Name and phone are required.' });
   }
 
-  if (isContactEnquiry && (!applicantName || (!applicantEmail && !applicantPhone))) {
-    return res.status(400).json({ error: 'Name and contact details are required.' });
+  if ((isContactEnquiry || isHomeownerLetter) && (!applicantName || !applicantEmail || !applicantPhone)) {
+    return res.status(400).json({ error: 'Name, email and phone number are required.' });
   }
 
   if (isInstallerLead && (!applicantEmail || !applicantPhone)) {
     return res.status(400).json({ error: 'Email and phone are required.' });
   }
 
-  if (!isCallbackRequest && !isContactEnquiry && !isInstallerLead && (!applicantName || !applicantEmail)) {
+  if (!isCallbackRequest && !isContactEnquiry && !isHomeownerLetter && !isInstallerLead && (!applicantName || !applicantEmail)) {
     return res.status(400).json({ error: 'Name and email are required.' });
   }
 
@@ -286,6 +291,18 @@ export default async function handler(req, res) {
         row('Name', applicantName),
         row('Phone', applicantPhone),
       ].join('')
+    : isHomeownerLetter
+    ? [
+        row('Form type', 'Homeowner: needs a DNO letter'),
+        row('Name', escapeHtml(applicantName)),
+        row('Email', `<a href="mailto:${escapeHtml(applicantEmail)}">${escapeHtml(applicantEmail)}</a>`),
+        row('Phone', escapeHtml(applicantPhone)),
+        row('Situation', escapeHtml(situation)),
+        row('Installation postcode', escapeHtml(sitePostcode)),
+        row('DNO from Find My DNO', escapeHtml(dno)),
+        row('Message', notes ? escapeHtml(notes).replace(/\n/g, '<br>') : ''),
+        row('Page', escapeHtml(sourcePage)),
+      ].join('')
     : isContactEnquiry
     ? [
         row('Name', applicantName),
@@ -328,7 +345,8 @@ export default async function handler(req, res) {
         row('Export type', exportType),
       ].join('');
 
-  const sourcePath = member ? member.path : isProjectSubmission ? '/dno-project-submission' : isInstallerLead ? '/installer-lead' : '/contact';
+  const sourcePath = member ? member.path : isProjectSubmission ? '/dno-project-submission' : isInstallerLead ? '/installer-lead'
+    : isHomeownerLetter && /^\/[a-z0-9/-]*$/.test(String(sourcePage || '')) ? sourcePage : '/contact';
   const subjectPrefix = member
     ? `New ${member.name} Submission`
     : isProjectSubmission
@@ -337,6 +355,8 @@ export default async function handler(req, res) {
       ? 'New Callback Request'
       : isInstallerLead
         ? 'New Installer Lead'
+        : isHomeownerLetter
+          ? 'New Homeowner DNO Letter Enquiry'
         : isContactEnquiry
           ? 'New Contact Enquiry'
           : 'New Application';
@@ -366,6 +386,8 @@ export default async function handler(req, res) {
     mpan: siteMpan,
     exportType: exportType || '',
     notes: notes || '',
+    situation: situation || '',
+    sourcePage: sourcePage || '',
     installationType: installationType || '',
     totalGenerationCapacity: totalGenerationCapacity || '',
     plannedInstallationDate: plannedInstallationDate || '',
@@ -492,7 +514,7 @@ export default async function handler(req, res) {
       ? `${subjectPrefix}: ${applicantEmail} - ${installationType || '?'} - ${generationKw || '?'} kW`
       : isCallbackRequest
         ? `${subjectPrefix}: ${applicantName} - ${applicantPhone}`
-        : isContactEnquiry
+        : isContactEnquiry || isHomeownerLetter
           ? `${subjectPrefix}: ${applicantName}${sitePostcode ? ` - ${sitePostcode}` : ''}`
       : `${subjectPrefix}: ${applicantName} - ${sitePostcode || 'No postcode'} - ${generationKw || '?'} kW`,
     htmlContent: `
@@ -522,7 +544,7 @@ export default async function handler(req, res) {
     internalEmail.replyTo = { email: applicantEmail, name: displayName };
   }
 
-  const confirmationEmail = isContactEnquiry ? {
+  const confirmationEmail = isContactEnquiry || isHomeownerLetter ? {
     sender: { name: 'GridSubmit', email: 'submit@gridsubmit.co.uk' },
     to: applicantEmail ? [{ email: applicantEmail, name: displayName }] : [],
     replyTo: { email: 'submit@gridsubmit.co.uk', name: 'GridSubmit Team' },

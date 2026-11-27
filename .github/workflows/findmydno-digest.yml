@@ -1,0 +1,20 @@
+name: Find My DNO daily summary
+
+on:
+  schedule:
+    # 18:00 UTC: 6pm in winter, 7pm during British Summer Time.
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger /api/findmydno-digest/
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.gridsubmit.co.uk/api/findmydno-digest/

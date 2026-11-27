@@ -18,6 +18,34 @@ let ensuredDraft = false;
 let ensuredSubmissions = false;
 let ensuredPartialCompletions = false;
 let ensuredCallbackRequests = false;
+let ensuredDnoLookups = false;
+
+// Inputs typed into Find My DNO on /dno/. Posted to Slack once a day by
+// api/findmydno-digest.js, which also deletes rows older than the retention
+// period stated in the privacy policy.
+export async function ensureDnoLookupTable() {
+  if (ensuredDnoLookups) return;
+
+  await sql`
+    CREATE TABLE IF NOT EXISTS dno_lookups (
+      id TEXT PRIMARY KEY,
+      mode TEXT NOT NULL,
+      input TEXT NOT NULL,
+      result TEXT,
+      confidence TEXT,
+      page TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      reported_at TIMESTAMPTZ
+    )
+  `;
+
+  await sql`
+    CREATE INDEX IF NOT EXISTS idx_dno_lookups_created_at
+    ON dno_lookups (created_at DESC)
+  `;
+
+  ensuredDnoLookups = true;
+}
 
 export async function ensureDraftTable() {
   if (ensuredDraft) return;

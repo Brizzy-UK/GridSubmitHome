@@ -146,7 +146,7 @@
       ]
     }
     </script>
-    <link rel="stylesheet" href="/assets/site.css?v=13841b7d">
+    <link rel="stylesheet" href="/assets/site.css?v=f2aabd36">
     <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
     <script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
     <style>html{scroll-behavior:smooth;}[id]{scroll-margin-top:6rem;}</style>
@@ -238,6 +238,77 @@
               <p class="text-lg text-gray-800 leading-relaxed">A <strong>DNO letter</strong> is the written confirmation from your Distribution Network Operator (DNO) that your solar, battery or EV charger installation has been approved or accepted onto the local network. For a <strong>G98</strong> installation it is the acknowledgement of your notification. For a <strong>G99</strong> installation it is the connection approval or offer, followed by confirmation after commissioning. Energy suppliers normally ask for it before they will set you up on a Smart Export Guarantee (SEG) tariff.</p>
               <p class="mt-4 pt-4 border-t-2 border-gray-100 text-sm font-medium">Not sure who your DNO is? <a href="/dno/" class="font-semibold text-black underline decoration-2 underline-offset-2">Find my DNO &rarr;</a></p>
             </div>
+          </div>
+        </section>
+
+        <!-- DNO letter help: homeowner enquiry + installer submission -->
+        <section id="get-dno-letter" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-24">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-3">Do you need a DNO approval letter?</h2>
+          <p class="text-lg text-gray-600 mb-8 max-w-2xl">Tell us whether you're a homeowner or an installer and we'll take it from there.</p>
+          <div class="grid lg:grid-cols-2 gap-6 items-start">
+
+            <div class="bg-white rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-lg border-2 border-black bg-[#fefce8] text-xs font-bold uppercase tracking-wide mb-4">Homeowner</span>
+              <h3 class="text-2xl font-semibold tracking-tight mb-2">Let's discuss your options</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">Whether you installed the system yourself (DIY) or your installer hasn't given you a DNO letter, we can help you get one. Leave your details and we'll be in touch.</p>
+              <div id="hl-success" class="hidden p-5 rounded-xl border-2 border-black bg-[#84CC16]">
+                <p class="font-semibold mb-1">Thanks, we've got your details.</p>
+                <p class="text-sm text-black/80">We'll call or email you shortly to talk through your options.</p>
+              </div>
+              <div id="hl-error" role="alert" class="hidden mb-4 p-4 border-2 border-red-500 bg-red-50 rounded-xl text-sm text-red-700"></div>
+              <form id="hl-form" class="space-y-4" data-page="/dno-letter/">
+                <div>
+                  <label class="block text-sm font-semibold mb-2" for="hl-name">Your name</label>
+                  <input type="text" id="hl-name" name="name" required autocomplete="name" placeholder="e.g. James Smith" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-email">Email</label>
+                    <input type="email" id="hl-email" name="email" required autocomplete="email" placeholder="email@example.com" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-phone">Phone number</label>
+                    <input type="tel" id="hl-phone" name="phone" required autocomplete="tel" placeholder="07700 900000" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow">
+                  </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-situation">Your situation</label>
+                    <select id="hl-situation" name="situation" required class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow appearance-none">
+                      <option value="">Select...</option>
+                      <option>I installed it myself (DIY)</option>
+                      <option>My installer hasn't provided a DNO letter</option>
+                      <option>Something else</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-semibold mb-2" for="hl-postcode">Postcode <span class="font-normal text-gray-500">(optional)</span></label>
+                    <input type="text" id="hl-postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. SO18 5SJ" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow uppercase">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-semibold mb-2" for="hl-notes">Anything else? <span class="font-normal text-gray-500">(optional)</span></label>
+                  <textarea id="hl-notes" name="notes" rows="3" placeholder="e.g. 4kW solar and a battery, installed in 2024" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm focus:outline-none focus:ring-2 focus:ring-[#84CC16] transition-shadow"></textarea>
+                </div>
+                <button type="submit" class="w-full px-6 py-3.5 rounded-xl bg-black text-[#84CC16] font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Discuss my options</button>
+              </form>
+            </div>
+
+            <div class="bg-[#84CC16] rounded-3xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 sm:p-8">
+              <span class="inline-block px-3 py-1 rounded-lg border-2 border-black bg-black text-[#84CC16] text-xs font-bold uppercase tracking-wide mb-4">Installer</span>
+              <h3 class="text-2xl font-semibold tracking-tight mb-2">Start your DNO application</h3>
+              <p class="text-black/80 leading-relaxed mb-6">We turn your application around within <strong>24 hours of submission</strong>. Send us the job and we prepare it, submit it to the right DNO, chase it, and send you the DNO letter when it arrives.</p>
+              <ul class="space-y-2 mb-8 text-sm font-medium">
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>G98 notifications and G99 applications</li>
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>Every UK network operator</li>
+                <li class="flex gap-2"><span aria-hidden="true">&#10003;</span>Flat fee per job, export MPAN chased</li>
+              </ul>
+              <div class="flex flex-wrap gap-3">
+                <a href="/dno-project-submission/" class="inline-block px-6 py-3.5 rounded-xl bg-black text-[#84CC16] font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Start an application</a>
+                <a href="/pricing/" class="inline-block px-6 py-3.5 rounded-xl bg-white text-black font-semibold border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">See pricing</a>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -381,11 +452,11 @@
 
                 <!-- CTA 1 of 3 -->
                 <div class="bg-[#84CC16] rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
-                  <p class="text-2xl font-semibold tracking-tight mb-3">Installer? Don't chase DNOs yourself.</p>
-                  <p class="text-black/80 mb-6">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>
+                  <p class="text-2xl font-semibold tracking-tight mb-3">Need a DNO approval letter?</p>
+                  <p class="text-black/80 mb-6">Installers: we turn applications around within 24 hours of submission, chase the DNO and send you the letter. Homeowners: we can talk you through your options.</p>
                   <div class="flex flex-wrap gap-4">
-                    <a href="/pricing/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">See pricing</a>
-                    <a href="/contact/" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Talk to us</a>
+                    <a href="/dno-project-submission/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Installer: start an application</a>
+                    <a href="#get-dno-letter" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Homeowner: get help</a>
                   </div>
                 </div>
 
@@ -548,11 +619,11 @@
 
                 <!-- CTA 2 of 3 -->
                 <div class="bg-[#84CC16] rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
-                  <p class="text-2xl font-semibold tracking-tight mb-3">Installer? Don't chase DNOs yourself.</p>
-                  <p class="text-black/80 mb-6">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>
+                  <p class="text-2xl font-semibold tracking-tight mb-3">Need a DNO approval letter?</p>
+                  <p class="text-black/80 mb-6">Installers: we turn applications around within 24 hours of submission, chase the DNO and send you the letter. Homeowners: we can talk you through your options.</p>
                   <div class="flex flex-wrap gap-4">
-                    <a href="/pricing/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">See pricing</a>
-                    <a href="/contact/" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Talk to us</a>
+                    <a href="/dno-project-submission/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Installer: start an application</a>
+                    <a href="#get-dno-letter" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Homeowner: get help</a>
                   </div>
                 </div>
 
@@ -623,11 +694,11 @@
 
                 <!-- CTA 3 of 3 -->
                 <div class="bg-[#84CC16] rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-6 md:p-8">
-                  <p class="text-2xl font-semibold tracking-tight mb-3">Installer? Don't chase DNOs yourself.</p>
-                  <p class="text-black/80 mb-6">We submit and chase G98 and G99 applications for you, and send you the DNO letter when it arrives.</p>
+                  <p class="text-2xl font-semibold tracking-tight mb-3">Need a DNO approval letter?</p>
+                  <p class="text-black/80 mb-6">Installers: we turn applications around within 24 hours of submission, chase the DNO and send you the letter. Homeowners: we can talk you through your options.</p>
                   <div class="flex flex-wrap gap-4">
-                    <a href="/pricing/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">See pricing</a>
-                    <a href="/contact/" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Talk to us</a>
+                    <a href="/dno-project-submission/" class="inline-block px-6 py-3 rounded-xl bg-black text-[#84CC16] font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Installer: start an application</a>
+                    <a href="#get-dno-letter" class="inline-block px-6 py-3 rounded-xl bg-white text-black font-semibold text-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all">Homeowner: get help</a>
                   </div>
                 </div>
 
@@ -721,4 +792,44 @@
 
     </div>
   <script>document.querySelectorAll('[data-current-year]').forEach((el)=>{el.textContent=String(new Date().getFullYear());});</script>
+  <script>
+  // Homeowner "Do you need a DNO approval letter?" form -> /api/submit/.
+  (function () {
+    var form = document.getElementById('hl-form');
+    if (!form) return;
+    var success = document.getElementById('hl-success');
+    var errorBox = document.getElementById('hl-error');
+    var btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      errorBox.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        var payload = {
+          formType: 'homeowner-dno-letter',
+          name: document.getElementById('hl-name').value.trim(),
+          email: document.getElementById('hl-email').value.trim(),
+          phone: document.getElementById('hl-phone').value.trim(),
+          situation: document.getElementById('hl-situation').value,
+          postcode: document.getElementById('hl-postcode').value.trim(),
+          notes: document.getElementById('hl-notes').value.trim(),
+          dno: form.dataset.dno || '',
+          sourcePage: form.dataset.page,
+        };
+        var res = await fetch('/api/submit/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        form.classList.add('hidden');
+        success.classList.remove('hidden');
+        try { if (window.plausible) window.plausible('Homeowner DNO Letter Enquiry', { props: { page: form.dataset.page } }); } catch (err) {}
+      } catch (err) {
+        errorBox.textContent = err.message || 'Failed to send. Please try again.';
+        errorBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Discuss my options';
+      }
+    });
+  })();
+  </script>
   </body></html>
