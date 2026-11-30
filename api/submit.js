@@ -1,6 +1,7 @@
 import { put } from '@vercel/blob';
 import { randomUUID, createHash } from 'node:crypto';
 import { ensureCallbackRequestTable, ensurePartialCompletionTable, ensureSubmissionTable, sql } from './_db.js';
+import { createClickUpTask } from './_clickup.js';
 
 const MEMBER_PROGRAMS = {
   'solar-sales-accelerator': { name: 'Solar Sales Accelerator', discount: '15%', path: '/solar-sales-accelerator' },
@@ -360,12 +361,10 @@ export default async function handler(req, res) {
         : isContactEnquiry
           ? 'New Contact Enquiry'
           : 'New Application';
-  const internalRecipients = (isCallbackRequest || isInstallerLead)
-    ? [
-        { email: 'submit@gridsubmit.co.uk', name: 'GridSubmit Team' },
-        { email: 'kyle@gridsubmit.co.uk', name: 'Kyle' },
-      ]
-    : [{ email: 'submit@gridsubmit.co.uk', name: 'GridSubmit Team' }];
+  const internalRecipients = [
+    { email: 'submit@gridsubmit.co.uk', name: 'GridSubmit Team' },
+    { email: 'kyle@gridsubmit.co.uk', name: 'Kyle' },
+  ];
 
   let blobUploads = [];
   try {
@@ -507,6 +506,22 @@ export default async function handler(req, res) {
     }
   }
 
+  // Runs before the emails so a mail failure can't stop the task being created,
+  // and must never fail the submission itself.
+  let clickUpTask = null;
+  if (isProjectSubmission && isProduction) {
+    try {
+      clickUpTask = await createClickUpTask(submissionPayload, {
+        submissionId,
+        member,
+        files: blobUploads,
+        attachments: normalizedAttachments,
+      });
+    } catch (error) {
+      console.error('ClickUp task creation error:', error);
+    }
+  }
+
   const internalEmail = {
     sender: { name: 'GridSubmit Website', email: 'submit@gridsubmit.co.uk' },
     to: internalRecipients,
@@ -529,6 +544,12 @@ export default async function handler(req, res) {
       </div>
     `,
   };
+  if (clickUpTask) {
+    internalEmail.htmlContent = internalEmail.htmlContent.replace(
+      '</table>',
+      `${row('ClickUp task', `<a href="${escapeHtml(clickUpTask.url)}">${escapeHtml(clickUpTask.url)}</a>`)}</table>`
+    );
+  }
   if (blobUploads.length > 0) {
     const blobLinks = blobUploads
       .map((file) => `<a href="${file.url}" target="_blank" rel="noopener noreferrer">${file.name}</a>`)
@@ -640,6 +661,11 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('Email send error:', error);
+    // The submission is saved and the team has the ClickUp task, so don't tell
+    // the applicant it failed and invite a duplicate.
+    if (clickUpTask) {
+      return res.status(200).json({ success: true, submissionId, files: blobUploads, confirmationEmailSent: false });
+    }
     return res.status(500).json({ error: 'Failed to send. Please try again or email submit@gridsubmit.co.uk directly.' });
   }
 }
