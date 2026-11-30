@@ -140,7 +140,7 @@ function buildDescription(p, { submissionId, member, files, companyMatched }) {
     ['SLD details', p.sldCreateDetails],
     ['Commissioning documents', p.commissioningDocuments],
     ['Consent confirmation', p.consentConfirmation ? 'Yes' : 'No'],
-    ['Uploaded files', files.map((f) => `[${f.name}](${f.url})`).join('<br>')],
+    ['Uploaded files', files.map((f) => `${f.category ? `${f.category}: ` : ''}[${f.name}](${f.url})`).join('<br>')],
   ].filter(Boolean);
   const notes = [];
   if (!companyMatched && String(p.installerCompanyName || '').trim()) {

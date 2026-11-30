@@ -74,6 +74,7 @@ async function uploadAttachmentsToBlob(attachments, formType) {
       });
       return {
         name: file.name,
+        category: file.category,
         url: blob.url,
         pathname: blob.pathname,
       };
@@ -224,9 +225,15 @@ export default async function handler(req, res) {
   if (!BREVO_API_KEY) {
     return res.status(500).json({ error: 'Email service not configured.' });
   }
+  const FILE_CATEGORIES = ['Cut-out', 'SLD', 'Other'];
+  const MAX_ATTACHMENTS = 20;
   const normalizedAttachments = Array.isArray(attachments)
-    ? attachments.filter((a) => a && typeof a.name === 'string' && a.name && typeof a.content === 'string' && a.content)
+    ? attachments
+        .filter((a) => a && typeof a.name === 'string' && a.name && typeof a.content === 'string' && a.content)
+        .slice(0, MAX_ATTACHMENTS)
+        .map((a) => ({ name: a.name, content: a.content, category: FILE_CATEGORIES.includes(a.category) ? a.category : 'Other' }))
     : [];
+  const countFiles = (category) => normalizedAttachments.filter((a) => a.category === category).length;
 
   const row = (label, value) =>
     `<tr>
@@ -273,7 +280,9 @@ export default async function handler(req, res) {
         row('System phase', systemPhase),
         row('Cut-out rating', cutoutRating),
         row('MPAN (13 digits)', siteMpan),
-        row('Cut-out file uploaded', normalizedAttachments.length > 0 ? 'Yes' : 'No'),
+        row('Files uploaded', normalizedAttachments.length
+          ? `Cut-out: ${countFiles('Cut-out')}, SLD: ${countFiles('SLD')}, Other: ${countFiles('Other')}`
+          : 'None'),
         row('Customer first name', customerFirstName),
         row('Customer last name', customerLastName),
         row('Customer phone', customerPhone),
@@ -552,7 +561,7 @@ export default async function handler(req, res) {
   }
   if (blobUploads.length > 0) {
     const blobLinks = blobUploads
-      .map((file) => `<a href="${file.url}" target="_blank" rel="noopener noreferrer">${file.name}</a>`)
+      .map((file) => `${escapeHtml(file.category || 'File')}: <a href="${file.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(file.name)}</a>`)
       .join('<br>');
     internalEmail.htmlContent = internalEmail.htmlContent.replace(
       '</table>',

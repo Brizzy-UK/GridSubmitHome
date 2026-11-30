@@ -258,7 +258,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2 mb-2">
-            <label class="block text-sm font-semibold mb-0" for="cutout-image">Cut-Out Image (optional)</label>
+            <label class="block text-sm font-semibold mb-0" for="cutout-image">Cut-Out Images (optional)</label>
             <span class="relative inline-flex items-center">
               <button type="button" class="info-trigger js-info-toggle" data-info-target="info-cutout-image" aria-controls="info-cutout-image" aria-expanded="false" aria-label="More information about cut-out image">i</button>
               <div id="info-cutout-image" class="info-popover hidden" role="tooltip">
@@ -267,7 +267,8 @@
               </div>
             </span>
           </div>
-          <input id="cutout-image" type="file" accept=".pdf,image/*" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm">
+          <input id="cutout-image" type="file" accept=".pdf,image/*" multiple aria-describedby="cutout-image-help" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm">
+          <p id="cutout-image-help" class="mt-1 text-xs text-gray-500">You can select several photos at once.</p>
           <p class="mt-2 text-sm text-gray-600">We require the customer's details to send alongside the application in case the DNO needs to arrange access with the customer to inspect the cut-out for a fuse upgrade or perform other site assessments.</p>
         </div>
         <div class="grid sm:grid-cols-2 gap-5">
@@ -356,11 +357,17 @@
         </fieldset>
         <div id="sld-upload-wrap" class="hidden">
           <label class="block text-sm font-semibold mb-2" for="sld-upload-file">Upload SLD <span class="required-star">*</span></label>
-          <input id="sld-upload-file" type="file" accept=".pdf,image/*" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm">
+          <input id="sld-upload-file" type="file" accept=".pdf,image/*" multiple aria-describedby="sld-upload-help" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm">
+          <p id="sld-upload-help" class="mt-1 text-xs text-gray-500">You can select several files at once, e.g. the SLD and a site plan.</p>
         </div>
         <div id="sld-create-wrap" class="hidden">
           <label class="block text-sm font-semibold mb-2" for="sld-create-details">Solar Panel Details <span class="required-star">*</span></label>
           <textarea id="sld-create-details" rows="4" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm" placeholder="Brand, model, capacity and quantity."></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2" for="other-files">Other Supporting Files (optional)</label>
+          <input id="other-files" type="file" accept=".pdf,image/*,.doc,.docx,.xls,.xlsx,.csv" multiple aria-describedby="other-files-help" class="w-full px-4 py-3 border-2 border-black rounded-xl bg-[#fefce8] text-sm">
+          <p id="other-files-help" class="mt-1 text-xs text-gray-500">Anything else worth including, such as a signed letter of authority, an electricity bill showing the MPAN, a site map or existing system details. You can select several files at once.</p>
         </div>
         <fieldset id="commissioning-docs-fieldset" class="space-y-2">
           <legend class="text-sm font-semibold">Commissioning Documents <span class="required-star">*</span></legend>
@@ -1155,6 +1162,52 @@
         return scopedValid(panel);
       }
 
+      // Vercel caps a request at 4.5 MB and base64 adds a third, so keep the
+      // raw total under 3 MB. Large photos are shrunk to fit before upload.
+      const MAX_UPLOAD_BYTES = 3 * 1024 * 1024;
+      const FILE_GROUPS = [['cutout-image', 'Cut-out'], ['sld-upload-file', 'SLD'], ['other-files', 'Other']];
+
+      // Never let compression block a submission: fall back to the original
+      // file if it errors or takes too long.
+      function shrinkImage(file) {
+        const timeout = new Promise((resolve) => setTimeout(() => resolve(file), 8000));
+        return Promise.race([compressImage(file), timeout]);
+      }
+
+      async function compressImage(file) {
+        if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 400 * 1024) return file;
+        try {
+          const bitmap = await createImageBitmap(file);
+          const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(bitmap.width * scale);
+          canvas.height = Math.round(bitmap.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82));
+          if (!blob || blob.size >= file.size) return file;
+          return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
+        } catch (err) {
+          return file;
+        }
+      }
+
+      async function collectAttachments() {
+        const picked = [];
+        for (const [id, category] of FILE_GROUPS) {
+          const input = document.getElementById(id);
+          if (input.closest('.hidden')) continue;
+          for (const file of input.files) picked.push({ file: await shrinkImage(file), category });
+        }
+        const total = picked.reduce((sum, p) => sum + p.file.size, 0);
+        if (total > MAX_UPLOAD_BYTES) {
+          throw new Error(`Your files add up to ${(total / 1048576).toFixed(1)} MB, and the limit is 3 MB. Remove some files, or submit without them and email them to submit@gridsubmit.co.uk.`);
+        }
+        return Promise.all(picked.map(async ({ file, category }) => ({ ...(await asBase64(file)), category })));
+      }
+
       async function asBase64(file) {
         return new Promise((resolve, reject) => {
           const r = new FileReader();
@@ -1273,13 +1326,9 @@
         submitBtn.disabled = true;
         submitBtn.textContent = 'Submitting...';
         try {
-          const attachments = [];
+          const attachments = await collectAttachments();
           const inverters = getInverterData();
           const firstInverter = inverters[0] || {};
-          const cutOut = document.getElementById('cutout-image');
-          const sld = document.getElementById('sld-upload-file');
-          if (cutOut.files.length) attachments.push(await asBase64(cutOut.files[0]));
-          if (sld.files.length) attachments.push(await asBase64(sld.files[0]));
 
           const payload = {
             formType: 'dno-project-submission',
