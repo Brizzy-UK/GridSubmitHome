@@ -1,0 +1,19 @@
+name: Integrations check
+
+# Manual diagnostic: asks the live site whether ClickUp and Brevo are
+# reachable with its configured keys. Output is counts and status codes only.
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call /api/integrations-check/
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.gridsubmit.co.uk/api/integrations-check/ | python3 -m json.tool
