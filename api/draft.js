@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { ensureDraftTable, sql } from './_db.js';
+import { sendEmail } from './_email.js';
 
 const RESUMABLE_FORM_PATHS = ['/dno-project-submission/', '/solar-sales-accelerator/'];
 
@@ -36,11 +37,6 @@ function resolveOrigin(req, resumeBaseUrl) {
 }
 
 async function sendDraftLinkEmail({ toEmail, resumeUrl }) {
-  const BREVO_API_KEY = process.env.BREVO_API_KEY;
-  if (!BREVO_API_KEY) {
-    throw new Error('Email service not configured.');
-  }
-
   const payload = {
     sender: { name: 'GridSubmit', email: 'submit@gridsubmit.co.uk' },
     to: [{ email: toEmail }],
@@ -64,16 +60,7 @@ async function sendDraftLinkEmail({ toEmail, resumeUrl }) {
     `,
   };
 
-  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
-    method: 'POST',
-    headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-
-  if (!response.ok) {
-    const err = await response.text();
-    throw new Error(`Brevo error: ${err}`);
-  }
+  await sendEmail(payload);
 }
 
 export default async function handler(req, res) {

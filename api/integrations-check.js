@@ -93,15 +93,41 @@ async function checkBrevo() {
   return result;
 }
 
+// A "sending access" Resend key can't list domains; that shows up as a
+// restricted_api_key error and is fine. A full-access key lists each domain
+// and whether it is verified, which sending from submit@ requires.
+async function checkResend() {
+  const key = process.env.RESEND_API_KEY;
+  const result = { key: tokenShape(key), inUse: Boolean(key) };
+  if (!key) return result;
+  try {
+    const res = await fetch('https://api.resend.com/domains', {
+      headers: { Authorization: `Bearer ${key}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    result.domainsStatus = res.status;
+    if (res.ok) {
+      const { data = [] } = await res.json();
+      result.domains = data.map((d) => ({ name: d.name, status: d.status }));
+    } else {
+      result.domainsError = await safeText(res);
+    }
+  } catch (error) {
+    result.error = String(error.message || error);
+  }
+  return result;
+}
+
 export default async function handler(req, res) {
   if (!isAuthorized(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  const [clickup, brevo] = await Promise.all([checkClickUp(), checkBrevo()]);
+  const [clickup, resend, brevo] = await Promise.all([checkClickUp(), checkResend(), checkBrevo()]);
   return res.status(200).json({
     env: process.env.VERCEL_ENV || null,
     blobToken: process.env.BLOB_READ_WRITE_TOKEN ? 'set' : 'missing',
     clickup,
+    resend,
     brevo,
   });
 }

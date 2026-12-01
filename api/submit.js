@@ -2,6 +2,8 @@ import { put } from '@vercel/blob';
 import { randomUUID, createHash } from 'node:crypto';
 import { ensureCallbackRequestTable, ensurePartialCompletionTable, ensureSubmissionTable, sql } from './_db.js';
 import { createClickUpTask } from './_clickup.js';
+import { notifyCompletedNow } from './slack-digest.js';
+import { emailConfigured, sendEmail } from './_email.js';
 
 const MEMBER_PROGRAMS = {
   'solar-sales-accelerator': { name: 'Solar Sales Accelerator', discount: '15%', path: '/solar-sales-accelerator' },
@@ -221,8 +223,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Name and email are required.' });
   }
 
-  const BREVO_API_KEY = process.env.BREVO_API_KEY;
-  if (!BREVO_API_KEY) {
+  if (!emailConfigured()) {
     return res.status(500).json({ error: 'Email service not configured.' });
   }
   const FILE_CATEGORIES = ['Cut-out', 'SLD', 'Other'];
@@ -486,8 +487,8 @@ export default async function handler(req, res) {
   const isProduction = String(process.env.VERCEL_ENV || process.env.NODE_ENV || '').toLowerCase() === 'production';
   if (isProjectSubmission && isProduction) {
     // The Slack digest reads this row; it must never block or fail the submission.
+    const rawPartialId = String(req.body?.partialCompletionId || '').trim().slice(0, 100);
     try {
-      const rawPartialId = String(req.body?.partialCompletionId || '').trim().slice(0, 100);
       await ensurePartialCompletionTable();
       await sql`
         INSERT INTO dno_form_partial_completions (
@@ -512,6 +513,12 @@ export default async function handler(req, res) {
       `;
     } catch (error) {
       console.error('Partial completion mark-submitted error:', error);
+    }
+    // Post the Slack alert now instead of waiting for the scheduled digest.
+    try {
+      await notifyCompletedNow(rawPartialId || submissionId);
+    } catch (error) {
+      console.error('Immediate Slack alert error:', error);
     }
   }
 
@@ -621,30 +628,13 @@ export default async function handler(req, res) {
   };
 
   try {
-    const internalRes = await fetch('https://api.brevo.com/v3/smtp/email', {
-      method: 'POST',
-      headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify(internalEmail),
-    });
-    if (!internalRes.ok) {
-      const err = await internalRes.text();
-      throw new Error(`Brevo error (internal): ${err}`);
-    }
+    await sendEmail(internalEmail);
 
     let confirmationEmailSent = false;
     if (applicantEmail) {
       try {
-        const confirmRes = await fetch('https://api.brevo.com/v3/smtp/email', {
-          method: 'POST',
-          headers: { 'api-key': BREVO_API_KEY, 'Content-Type': 'application/json' },
-          body: JSON.stringify(confirmationEmail),
-        });
-        if (confirmRes.ok) {
-          confirmationEmailSent = true;
-        } else {
-          const err = await confirmRes.text();
-          console.error(`Brevo error (confirmation): ${err}`);
-        }
+        await sendEmail(confirmationEmail);
+        confirmationEmailSent = true;
       } catch (error) {
         console.error('Confirmation email send error:', error);
       }

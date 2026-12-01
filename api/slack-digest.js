@@ -218,6 +218,30 @@ async function notify(rows, kind) {
   return sent;
 }
 
+// Posts the "completed" alert for one submission straight away, from the
+// submit handler. Claims the row the same way the digest does, so the two
+// can never post the same submission twice; if Slack fails, the row is
+// released and the next digest run picks it up.
+export async function notifyCompletedNow(id) {
+  if (!process.env.SLACK_WEBHOOK_URL || !id) return 0;
+  const rows = await sql`
+    WITH picked AS (
+      SELECT id, slack_status AS prev_status
+      FROM dno_form_partial_completions
+      WHERE id = ${id}
+        AND submitted_at IS NOT NULL
+        AND slack_status IS DISTINCT FROM 'completed'
+      FOR UPDATE SKIP LOCKED
+    )
+    UPDATE dno_form_partial_completions t
+    SET slack_status = 'completed', slack_notified_at = NOW()
+    FROM picked
+    WHERE t.id = picked.id
+    RETURNING t.*, picked.prev_status
+  `;
+  return notify(rows, 'completed');
+}
+
 export default async function handler(req, res) {
   if (!isAuthorized(req)) {
     return res.status(401).json({ error: 'Unauthorized' });
