@@ -58,6 +58,13 @@ const DEFERRED_PIXEL = `  <!-- Meta Pixel Code -->
   /></noscript>
   <!-- End Meta Pixel Code -->`;
 
+// Umami analytics + session recorder (self-hosted at umami.brizzy.uk), on
+// every page. Inserted once before </head>; re-runs leave it alone.
+const UMAMI_WEBSITE_ID = '5b3b9db1-122b-44cf-85c7-7288bf5ccf13';
+const UMAMI = `    <script defer src="https://umami.brizzy.uk/script.js" data-website-id="${UMAMI_WEBSITE_ID}"></script>
+    <script defer src="https://umami.brizzy.uk/recorder.js" data-website-id="${UMAMI_WEBSITE_ID}"></script>
+`;
+
 const OLD_PIXEL =
   /[ \t]*<!-- Meta Pixel Code -->\s*<script>\s*!function\(f,b,e,v,n,t,s\)[\s\S]*?<!-- End Meta Pixel Code -->/;
 
@@ -100,6 +107,10 @@ for (const file of await htmlFiles(ROOT)) {
   }
 
   html = html.replace(OLD_PIXEL, DEFERRED_PIXEL);
+
+  if (!html.includes('umami.brizzy.uk/script.js')) {
+    html = html.replace(/([ \t]*)<\/head>/i, `${UMAMI}$1</head>`);
+  }
 
   if (html !== original) {
     await writeFile(file, html);
