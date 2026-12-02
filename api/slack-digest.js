@@ -147,8 +147,15 @@ function buildMessage(row, kind) {
   return { text: headline, blocks };
 }
 
-async function postToSlack(message) {
-  const response = await fetch(process.env.SLACK_WEBHOOK_URL, {
+// Completed applications go to the main channel; abandoned ones go to
+// #website-leads when its webhook is set, otherwise the main channel.
+function webhookFor(kind) {
+  if (kind === 'abandoned') return process.env.SLACK_LEADS_WEBHOOK_URL || process.env.SLACK_WEBHOOK_URL;
+  return process.env.SLACK_WEBHOOK_URL;
+}
+
+async function postToSlack(message, kind) {
+  const response = await fetch(webhookFor(kind), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(message),
@@ -204,7 +211,7 @@ async function notify(rows, kind) {
   let sent = 0;
   for (const row of rows) {
     try {
-      await postToSlack(buildMessage(row, kind));
+      await postToSlack(buildMessage(row, kind), kind);
       sent += 1;
     } catch (error) {
       console.error(`Slack post failed for ${row.id}:`, error);

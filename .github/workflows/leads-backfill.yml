@@ -1,0 +1,19 @@
+name: Leads backfill
+
+# Manual, one-off: posts the last 30 days of contact, callback and homeowner
+# DNO letter enquiries to #website-leads. Safe to re-run; output is counts only.
+on:
+  workflow_dispatch:
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call /api/leads-backfill/
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body -sS -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.gridsubmit.co.uk/api/leads-backfill/ | python3 -m json.tool

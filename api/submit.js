@@ -3,6 +3,7 @@ import { randomUUID, createHash } from 'node:crypto';
 import { ensureCallbackRequestTable, ensurePartialCompletionTable, ensureSubmissionTable, sql } from './_db.js';
 import { createClickUpTask } from './_clickup.js';
 import { notifyCompletedNow } from './slack-digest.js';
+import { postLeadToSlack } from './_slack-leads.js';
 import { emailConfigured, sendEmail } from './_email.js';
 
 const MEMBER_PROGRAMS = {
@@ -519,6 +520,30 @@ export default async function handler(req, res) {
       await notifyCompletedNow(rawPartialId || submissionId);
     } catch (error) {
       console.error('Immediate Slack alert error:', error);
+    }
+  }
+
+  // Contact, callback and homeowner DNO letter enquiries go straight to
+  // #website-leads. Must never fail the submission.
+  if ((isContactEnquiry || isCallbackRequest || isHomeownerLetter) && isProduction) {
+    try {
+      await postLeadToSlack({
+        headline: `${isHomeownerLetter ? '🏠' : isCallbackRequest ? '📞' : '✉️'} ${subjectPrefix}: ${applicantName || 'Unknown name'}`,
+        fields: [
+          ['Name', applicantName],
+          ['Email', applicantEmail],
+          ['Phone', applicantPhone],
+          ['Postcode', sitePostcode],
+          ['Installation type', installationType],
+          ['Situation', situation],
+          ['DNO', dno],
+          ['Source page', sourcePage],
+          ['Notes', notes],
+        ],
+        footer: `Submitted via gridsubmit.co.uk${sourcePath}  •  ID ${submissionId}`,
+      });
+    } catch (error) {
+      console.error('Slack lead alert error:', error);
     }
   }
 
