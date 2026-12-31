@@ -15,7 +15,10 @@
   <meta name="application-name" content="Grid Submit">
   <meta name="apple-mobile-web-app-title" content="Grid Submit">
   <meta name="robots" content="index, follow">
-    <link rel="stylesheet" href="/assets/site.css?v=6ab94bc9">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap">
+    <link rel="stylesheet" href="/assets/site.css?v=f8018929">
   <script async src="https://analytics.brizzy.uk/js/pa-67iBs1OEYR4R1jVZWUz8l.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)};
@@ -114,26 +117,73 @@
     <script defer src="https://umami.brizzy.uk/recorder.js" data-website-id="5b3b9db1-122b-44cf-85c7-7288bf5ccf13"></script>
 </head>
 <body class="bg-[#fefce8] text-gray-900 font-sans antialiased">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-solar-bolt-linear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m5.67 9.914l3.062-4.143c1.979-2.678 2.969-4.017 3.892-3.734s.923 1.925.923 5.21v.31c0 1.185 0 1.777.379 2.148l.02.02c.387.363 1.003.363 2.236.363c2.22 0 3.329 0 3.704.673l.018.034c.354.683-.289 1.553-1.574 3.29l-3.062 4.144c-1.98 2.678-2.969 4.017-3.892 3.734s-.923-1.925-.923-5.21v-.31c0-1.185 0-1.777-.379-2.148l-.02-.02c-.387-.363-1.003-.363-2.236-.363c-2.22 0-3.329 0-3.703-.673l-.019-.034c-.354-.683.289-1.552 1.574-3.29Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-solar-alt-arrow-right-linear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5l6 7l-6 7"/></symbol><symbol id="i-solar-arrow-right-linear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 12h16m0 0l-6-6m6 6l-6 6"/></symbol><symbol id="i-solar-bolt-linear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="m5.67 9.914l3.062-4.143c1.979-2.678 2.969-4.017 3.892-3.734s.923 1.925.923 5.21v.31c0 1.185 0 1.777.379 2.148l.02.02c.387.363 1.003.363 2.236.363c2.22 0 3.329 0 3.704.673l.018.034c.354.683-.289 1.553-1.574 3.29l-3.062 4.144c-1.98 2.678-2.969 4.017-3.892 3.734s-.923-1.925-.923-5.21v-.31c0-1.185 0-1.777-.379-2.148l-.02-.02c-.387-.363-1.003-.363-2.236-.363c-2.22 0-3.329 0-3.703-.673l-.019-.034c-.354-.683.289-1.552 1.574-3.29Z"/></symbol><symbol id="i-solar-hamburger-menu-linear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 7H4m16 5H4m16 5H4"/></symbol></svg>
   <div class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-50 bg-[#fefce8]/80 backdrop-blur-md border-b-2 border-black">
-      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-        <a class="flex items-center gap-2 group" href="/">
-          <div class="w-8 h-8 bg-[#84CC16] border-2 border-black rounded flex items-center justify-center group-hover:bg-black transition-colors">
-            <svg class="gs-icon text-black group-hover:text-[#84CC16] text-lg" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-linear"></use></svg>
-          </div>
-          <span class="text-xl font-semibold tracking-tighter">GridSubmit</span>
+    <header data-site-header class="sticky top-0 z-50 bg-canvas/85 backdrop-blur-md border-b border-line">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4" aria-label="Main">
+        <a href="/" class="flex items-center gap-2.5 shrink-0 rounded-lg" aria-label="GridSubmit home">
+          <span class="w-8 h-8 rounded-[10px] bg-forest flex items-center justify-center"><svg class="gs-icon text-lime text-lg" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-linear"></use></svg></span>
+          <span class="font-display text-[22px] leading-none text-ink">GridSubmit</span>
         </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Home</a>
-          <a href="/services/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Services</a>
-          <a href="/pricing/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Pricing</a>
-          <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Blog</a>
-          <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">About</a>
-          <a href="/contact/" class="text-sm font-medium text-gray-600 hover:text-black transition-colors">Contact</a>
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="/services/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">Services</a>
+          <a href="/pricing/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">Pricing</a>
+          <a href="/dno/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">Find your DNO</a>
+          <a href="/blog/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">Guides</a>
+          <a href="/about/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">About</a>
+          <a href="/contact/" class="px-3 py-2 rounded-full text-[15px] transition-colors text-muted hover:text-ink hover:bg-sand/70">Contact</a>
         </div>
-        <a href="/dno-project-submission/" class="hidden sm:block text-sm font-semibold text-black bg-[#84CC16] border-black border-2 rounded-xl pt-2.5 pr-5 pb-2.5 pl-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Submit an Application</a>
+        <div class="flex items-center gap-2">
+          <a href="/contact/" class="hidden sm:inline-flex btn btn-sm btn-ghost">Questions? Contact us</a>
+          <button type="button" data-menu-toggle aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-white/60 text-ink">
+            <svg class="gs-icon text-xl" aria-hidden="true" focusable="false" data-menu-open="1"><use href="#i-solar-hamburger-menu-linear"></use></svg>
+            <svg class="hidden w-5 h-5" data-menu-close="1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
       </nav>
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-canvas h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 pb-8">
+          <nav aria-label="Mobile">
+            <a href="/services/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">Services<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+            <a href="/pricing/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">Pricing<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+            <a href="/dno/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">Find your DNO<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+            <a href="/blog/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">Guides<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+            <a href="/about/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">About<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+            <a href="/contact/" class="flex items-center justify-between py-3.5 border-b border-line text-lg text-ink/80">Contact<svg class="gs-icon text-muted" aria-hidden="true" focusable="false"><use href="#i-solar-alt-arrow-right-linear"></use></svg></a>
+          </nav>
+          <div class="grid sm:grid-cols-2 gap-3 mt-6">
+            <a href="/dno-project-submission/" class="rounded-2xl bg-forest text-canvas p-5 block">
+              <span class="eyebrow !text-canvas/60">For installers</span>
+              <span class="block font-display text-2xl mt-1">Submit an application</span>
+              <span class="block text-sm text-canvas/70 mt-1">We prepare, submit and chase it.</span>
+            </a>
+            <a href="/dno-letter/" class="rounded-2xl bg-lime text-ink p-5 block">
+              <span class="eyebrow !text-ink/60">For homeowners</span>
+              <span class="block font-display text-2xl mt-1">Get your DNO letter</span>
+              <span class="block text-sm text-ink/70 mt-1">Missing paperwork from your installer?</span>
+            </a>
+          </div>
+          <p class="text-sm text-muted mt-6">Questions? <a href="mailto:submit@gridsubmit.co.uk" class="underline underline-offset-4">submit@gridsubmit.co.uk</a></p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var btn = document.currentScript.parentElement.querySelector('[data-menu-toggle]');
+          var menu = document.getElementById('mobile-menu');
+          if (!btn || !menu) return;
+          function set(open) {
+            menu.classList.toggle('hidden', !open);
+            btn.setAttribute('aria-expanded', String(open));
+            btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            btn.querySelector('[data-menu-open]').classList.toggle('hidden', open);
+            btn.querySelector('[data-menu-close]').classList.toggle('hidden', !open);
+            document.documentElement.style.overflow = open ? 'hidden' : '';
+          }
+          btn.addEventListener('click', function () { set(menu.classList.contains('hidden')); });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+          window.matchMedia('(min-width: 1024px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+        })();
+      </script>
     </header>
 
   <main class="flex-1 max-w-4xl mx-auto w-full px-4 py-10 sm:py-14">
@@ -437,48 +487,62 @@
       </div>
     </div>
   </main>
-    <footer class="border-t-2 border-black bg-white py-12 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-4 gap-8 mb-8">
-          <div class="md:col-span-1">
-            <div class="flex items-center gap-2 mb-4">
-              <div class="w-6 h-6 bg-[#84CC16] border-2 border-black rounded flex items-center justify-center"><svg class="gs-icon text-black text-sm" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-linear"></use></svg></div>
-              <span class="font-semibold text-lg tracking-tighter">GridSubmit</span>
-            </div>
-            <p class="text-sm text-gray-600 leading-relaxed">The UK's specialist DNO application service for solar installers and homeowners.</p>
-            <address class="not-italic text-xs text-gray-500 mt-3 leading-relaxed">Flat 15, Heather Court<br>Mountain Ash Close<br>Southampton, SO18 5SJ</address>
+    <footer data-site-footer class="band-dark mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20 pb-10">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-12 md:pb-16 border-b border-canvas/10">
+          <p class="font-display text-4xl md:text-5xl leading-[1.1] max-w-xl">Grid connections, <span class="text-lime">handled.</span></p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/dno-project-submission/" class="btn btn-lg btn-lime">Submit an application<svg class="gs-icon" aria-hidden="true" focusable="false"><use href="#i-solar-arrow-right-linear"></use></svg></a>
+            <a href="/contact/" class="btn btn-lg btn-ondark">Talk to us</a>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-10 py-12">
+          <div class="col-span-2 md:col-span-1">
+            <a href="/" class="flex items-center gap-2.5 mb-4" aria-label="GridSubmit home">
+              <span class="w-8 h-8 rounded-[10px] bg-lime flex items-center justify-center"><svg class="gs-icon text-forest text-lg" aria-hidden="true" focusable="false"><use href="#i-solar-bolt-linear"></use></svg></span>
+              <span class="font-display text-[22px] leading-none">GridSubmit</span>
+            </a>
+            <p class="text-canvas/70 text-[15px] leading-relaxed max-w-xs">The UK's specialist DNO application service for solar installers and homeowners.</p>
+            <p class="mt-4"><a href="mailto:submit@gridsubmit.co.uk" class="text-canvas/80 hover:text-canvas underline underline-offset-4 decoration-canvas/30">submit@gridsubmit.co.uk</a></p>
+            <address class="not-italic text-sm text-canvas/50 mt-3 leading-relaxed">Flat 15, Heather Court, Mountain Ash Close<br>Southampton, SO18 5SJ</address>
           </div>
           <div>
-            <h3 class="font-semibold mb-4 tracking-tight">Services</h3>
-            <ul class="space-y-2 text-sm text-gray-600">
-              <li><a class="hover:text-black transition-colors" href="/services/">Services</a></li>
-              <li><a class="hover:text-black transition-colors" href="/dno-application-support/">DNO Application Support</a></li>
-              <li><a class="hover:text-black transition-colors" href="/solar-dno-application/">Solar DNO Applications</a></li>
-              <li><a class="hover:text-black transition-colors" href="/g99-application/">G99 Applications</a></li>
-              <li><a class="hover:text-black transition-colors" href="/g98-notification/">G98 Notifications</a></li>
-              <li><a class="hover:text-black transition-colors" href="/pricing/">Pricing</a></li>
+            <h3 class="eyebrow !text-canvas/50 mb-4">Services</h3>
+            <ul class="space-y-2.5">
+              <li><a href="/services/" class="text-canvas/80 hover:text-canvas transition-colors">All services</a></li>
+              <li><a href="/dno-application-support/" class="text-canvas/80 hover:text-canvas transition-colors">DNO application support</a></li>
+              <li><a href="/solar-dno-application/" class="text-canvas/80 hover:text-canvas transition-colors">Solar DNO applications</a></li>
+              <li><a href="/g99-application/" class="text-canvas/80 hover:text-canvas transition-colors">G99 applications</a></li>
+              <li><a href="/g98-notification/" class="text-canvas/80 hover:text-canvas transition-colors">G98 notifications</a></li>
+              <li><a href="/pricing/" class="text-canvas/80 hover:text-canvas transition-colors">Pricing</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="font-semibold mb-4 tracking-tight">Company</h3>
-            <ul class="space-y-2 text-sm text-gray-600">
-              <li><a class="hover:text-black transition-colors" href="/about/">About</a></li>
-              <li><a class="hover:text-black transition-colors" href="/blog/">Blog</a></li>
-              <li><a class="hover:text-black transition-colors" href="/contact/">Contact</a></li>
+            <h3 class="eyebrow !text-canvas/50 mb-4">Homeowners</h3>
+            <ul class="space-y-2.5">
+              <li><a href="/dno/" class="text-canvas/80 hover:text-canvas transition-colors">Find your DNO</a></li>
+              <li><a href="/dno-letter/" class="text-canvas/80 hover:text-canvas transition-colors">Get your DNO letter</a></li>
+              <li><a href="/blog/what-is-an-export-number-solar/" class="text-canvas/80 hover:text-canvas transition-colors">Export numbers explained</a></li>
+              <li><a href="/blog/connecting-solar-panels-to-the-grid/" class="text-canvas/80 hover:text-canvas transition-colors">Connecting solar to the grid</a></li>
             </ul>
           </div>
           <div>
-            <h3 class="font-semibold mb-4 tracking-tight">Legal</h3>
-            <ul class="space-y-2 text-sm text-gray-600">
-              <li><a class="hover:text-black transition-colors" href="/privacy/">Privacy Policy</a></li>
-              <li><a class="hover:text-black transition-colors" href="/terms/">Terms</a></li>
+            <h3 class="eyebrow !text-canvas/50 mb-4">Company</h3>
+            <ul class="space-y-2.5">
+              <li><a href="/about/" class="text-canvas/80 hover:text-canvas transition-colors">About</a></li>
+              <li><a href="/blog/" class="text-canvas/80 hover:text-canvas transition-colors">Guides</a></li>
+              <li><a href="/contact/" class="text-canvas/80 hover:text-canvas transition-colors">Contact</a></li>
+              <li><a href="/privacy/" class="text-canvas/80 hover:text-canvas transition-colors">Privacy policy</a></li>
+              <li><a href="/terms/" class="text-canvas/80 hover:text-canvas transition-colors">Terms</a></li>
             </ul>
           </div>
         </div>
-        <div class="pt-8 border-t-2 border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p class="text-sm font-medium text-gray-500">&copy; <span data-current-year></span> GridSubmit. All rights reserved.</p>
+        <div class="pt-8 border-t border-canvas/10 flex flex-col sm:flex-row justify-between gap-3 text-sm text-canvas/50">
+          <p>&copy; <span data-current-year>2026</span> GridSubmit. All rights reserved.</p>
+          <p>Applications to every UK distribution network operator.</p>
         </div>
       </div>
+      <script>document.querySelectorAll('[data-current-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });</script>
     </footer>
   </div>
 

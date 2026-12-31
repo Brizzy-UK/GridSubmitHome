@@ -65,6 +65,13 @@ const UMAMI = `    <script defer src="https://umami.brizzy.uk/script.js" data-we
     <script defer src="https://umami.brizzy.uk/recorder.js" data-website-id="${UMAMI_WEBSITE_ID}"></script>
 `;
 
+// Brand fonts: Hedvig Letters Serif (display) + Sans (text). Preconnect so
+// the font files start downloading while the CSS is still parsing.
+const FONTS = `    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&display=swap">
+`;
+
 const OLD_PIXEL =
   /[ \t]*<!-- Meta Pixel Code -->\s*<script>\s*!function\(f,b,e,v,n,t,s\)[\s\S]*?<!-- End Meta Pixel Code -->/;
 
@@ -107,6 +114,10 @@ for (const file of await htmlFiles(ROOT)) {
   }
 
   html = html.replace(OLD_PIXEL, DEFERRED_PIXEL);
+
+  if (!html.includes('family=Hedvig+Letters')) {
+    html = html.replace(/([ \t]*)(<link rel="stylesheet" href="\/assets\/site\.css)/, `${FONTS}$1$2`);
+  }
 
   if (!html.includes('umami.brizzy.uk/script.js')) {
     html = html.replace(/([ \t]*)<\/head>/i, `${UMAMI}$1</head>`);

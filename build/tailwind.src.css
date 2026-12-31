@@ -2,11 +2,210 @@
 @tailwind components;
 @tailwind utilities;
 
-/* The brand lime (#84CC16) only reaches AA contrast on dark backgrounds — on
-   the cream/white surfaces it lands around 1.9:1. This is the same hue taken
-   down to lime-700, for lime *text* sitting on a light background (4.8:1). */
+/* ==========================================================================
+   GridSubmit design system (2027 refresh)
+   Calm, editorial and trustworthy: warm canvas, dark ink, a deep forest green
+   for depth and a lime accent. Serif display type, sans for everything you
+   read or tap. Pill buttons, hairline borders, soft low shadows.
+   ========================================================================== */
+
+:root {
+  --canvas: #FCFCF7;
+  --ink: #1A2018;
+  --forest: #25352F;
+  --deep: #16312C;
+  --lime: #D3F969;
+  --lime-50: #F4FDDC;
+  --sand: #EFEFE9;
+  --muted: #5E635B;
+  --line: rgba(26, 32, 24, 0.1);
+  --line-strong: rgba(26, 32, 24, 0.28);
+  --shadow-micro: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 16px 36px 0 rgba(26, 32, 24, 0.08);
+  --shadow-lift: 0 24px 64px 0 rgba(26, 32, 24, 0.14);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: "Hedvig Letters Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+  }
+  /* Display headings are serif and never faux-bold. */
+  h1, h2 {
+    font-family: "Hedvig Letters Serif", Georgia, Cambria, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  h3, h4 {
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--lime); color: var(--ink); }
+  :focus-visible {
+    outline: 2px solid var(--forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Hedvig Letters Serif", Georgia, Cambria, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Small uppercase label above a heading. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .eyebrow-dot::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: #7FA82B;
+  }
+
+  /* Buttons: always pills. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-lg { min-height: 52px; padding: 0.875rem 1.75rem; font-size: 16px; }
+  .btn-sm { min-height: 38px; padding: 0.5rem 1rem; font-size: 14px; }
+  .btn-primary {
+    background: var(--forest);
+    color: var(--canvas);
+    border-color: rgba(252, 252, 247, 0.14);
+    box-shadow: var(--shadow-micro);
+  }
+  .btn-primary:hover { background: var(--ink); box-shadow: var(--shadow-card); }
+  .btn-lime {
+    background: var(--lime);
+    color: var(--ink);
+    border-color: rgba(26, 32, 24, 0.08);
+  }
+  .btn-lime:hover { background: #C6F049; }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ink);
+    border-color: var(--line);
+    box-shadow: var(--shadow-micro);
+  }
+  .btn-ghost:hover { background: #fff; border-color: rgba(26, 32, 24, 0.2); }
+  .btn-ondark {
+    background: rgba(252, 252, 247, 0.08);
+    color: var(--canvas);
+    border-color: rgba(252, 252, 247, 0.2);
+  }
+  .btn-ondark:hover { background: rgba(252, 252, 247, 0.16); }
+
+  /* Cards. */
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+  .card-soft {
+    background: rgba(26, 32, 24, 0.025);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+  }
+  .card-raised {
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(26, 32, 24, 0.06);
+  }
+  a.card, a.card-soft, a.card-raised {
+    transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  a.card:hover, a.card-soft:hover, a.card-raised:hover {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+    border-color: rgba(26, 32, 24, 0.16);
+  }
+
+  /* Dark colour-blocked band. */
+  .band-dark {
+    background: var(--deep);
+    color: var(--canvas);
+  }
+
+  /* Text link with an arrow that nudges on hover. */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: rgba(26, 32, 24, 0.25);
+    text-underline-offset: 4px;
+    transition: gap 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .link-arrow:hover { gap: 0.625rem; text-decoration-color: currentColor; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 13px;
+    background: var(--sand);
+    color: var(--ink);
+  }
+
+  /* FAQ accordion built on <details>. */
+  .faq-item summary { list-style: none; cursor: pointer; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item .faq-icon { transition: transform 0.2s ease; }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+
+  /* Review wall: CSS columns give a natural masonry. */
+  .review-wall { column-gap: 1.25rem; }
+  .review-wall > * { break-inside: avoid; margin-bottom: 1.25rem; }
+}
+
+/* The brand lime only reaches AA contrast on dark backgrounds. This darker
+   olive is for lime-family *text* on light surfaces (5.3:1 on canvas). */
 .text-brand-ink {
-  color: #4d7c0f;
+  color: #4A6B12;
 }
 
 /* Inline SVG icons (previously rendered by the Iconify web component).
@@ -18,3 +217,92 @@
   vertical-align: -0.125em;
   flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Theme bridge
+   Pages written for the previous neo-brutalist style (thick black borders,
+   hard offset shadows, cream background, bright lime) are restyled here so
+   every page shares the new look without rewriting each one by hand.
+   [class~="x"] matches the exact utility token x.
+   ========================================================================== */
+
+/* Surfaces */
+[class~="bg-[#fefce8]"], [class~="bg-[#fefce8]/80"], [class~="bg-[#fefce8]/90"] { background-color: var(--canvas) !important; }
+[class~="bg-black"] { background-color: var(--deep) !important; }
+[class~="bg-gray-900"] { background-color: var(--forest) !important; }
+[class~="bg-[#84CC16]"] { background-color: var(--lime) !important; }
+[class~="bg-[#84CC16]/10"], [class~="bg-[#84CC16]/20"], [class~="bg-lime-100"] { background-color: var(--lime-50) !important; }
+[class~="hover:bg-[#84CC16]/10"]:hover { background-color: var(--lime-50) !important; }
+[class~="hover:bg-lime-400"]:hover { background-color: #C6F049 !important; }
+.group:hover [class~="group-hover:bg-black"] { background-color: var(--forest) !important; }
+
+/* Decorative pastel tints become one calm neutral; their accents become lime. */
+[class~="bg-blue-50"], [class~="bg-purple-50"], [class~="bg-orange-50"], [class~="bg-teal-50"],
+[class~="hover:bg-blue-50"]:hover, [class~="hover:bg-purple-50"]:hover, [class~="hover:bg-orange-50"]:hover,
+[class~="hover:bg-teal-50"]:hover, [class~="hover:bg-green-50"]:hover { background-color: var(--sand) !important; }
+[class~="bg-blue-400"], [class~="bg-purple-400"], [class~="bg-orange-400"], [class~="bg-teal-400"], [class~="bg-green-400"] { background-color: var(--lime) !important; }
+[class~="bg-blue-100"], [class~="bg-purple-100"], [class~="bg-orange-100"] { background-color: var(--sand) !important; }
+
+/* Text */
+/* Lime text/icons: olive on light surfaces, true lime on dark ones. */
+[class~="text-[#84CC16]"] { color: #6A9419 !important; }
+[class~="bg-black"] [class~="text-[#84CC16]"], [class~="bg-black"][class~="text-[#84CC16]"],
+[class~="bg-gray-900"] [class~="text-[#84CC16]"], .band-dark [class~="text-[#84CC16]"],
+[class~="bg-forest"] [class~="text-[#84CC16]"], [class~="bg-deep"] [class~="text-[#84CC16]"] { color: var(--lime) !important; }
+[class~="hover:text-[#84CC16]"]:hover { color: #4A6B12 !important; }
+.group:hover [class~="group-hover:text-[#84CC16]"] { color: var(--lime) !important; }
+[class~="text-black"], [class~="text-gray-900"] { color: var(--ink); }
+[class~="text-gray-800"] { color: #2C3229; }
+[class~="text-gray-700"] { color: #3F453C; }
+[class~="text-gray-600"] { color: var(--muted); }
+[class~="text-gray-500"] { color: #6B7067; }
+[class~="hover:text-black"]:hover { color: var(--ink) !important; }
+
+/* Borders: thick black outlines become hairlines. */
+[class~="border-black"] { border-color: var(--line) !important; }
+[class~="border-2"] { border-width: 1px !important; }
+[class~="border-b-2"] { border-bottom-width: 1px !important; }
+[class~="border-t-2"] { border-top-width: 1px !important; }
+[class~="border-gray-100"], [class~="border-gray-200"] { border-color: var(--line) !important; }
+
+/* Hard offset shadows become soft, low shadows; no "press" jumps. */
+[class*="_0px_0px_rgba(0,0,0,1)]"] { box-shadow: var(--shadow-micro) !important; }
+section[class*="_0px_0px_rgba(0,0,0,1)]"], div[class*="_0px_0px_rgba(0,0,0,1)]"][class~="rounded-3xl"] { box-shadow: var(--shadow-card) !important; }
+[class*="hover:translate-x-"]:hover, [class*="hover:translate-y-"]:hover { transform: none !important; }
+
+/* Rounded corners: a touch softer at the large end. */
+[class~="rounded-3xl"] { border-radius: 28px !important; }
+
+/* Old buttons become pills. */
+a[class*="_0px_0px_rgba(0,0,0,1)]"][class~="rounded-xl"]:not([class~="flex-col"]),
+button[class*="_0px_0px_rgba(0,0,0,1)]"][class~="rounded-xl"]:not([class~="flex-col"]),
+a[class~="rounded-xl"][class~="bg-black"],
+button[class~="rounded-xl"][class~="bg-black"] {
+  border-radius: 9999px !important;
+  font-weight: 500 !important;
+}
+/* Dark buttons: forest pill (lime text kept as the accent). */
+a[class~="bg-black"], button[class~="bg-black"] { background-color: var(--forest) !important; }
+a[class~="bg-black"]:hover, button[class~="bg-black"]:hover { background-color: var(--ink) !important; }
+
+/* Form fields: clear but quiet outlines, forest focus ring. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"])[class~="border-2"],
+select[class~="border-2"], textarea[class~="border-2"] {
+  border-color: var(--line-strong) !important;
+  background-color: #fff !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--forest) !important;
+  box-shadow: 0 0 0 3px rgba(37, 53, 47, 0.14) !important;
+  outline: none;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--forest); }
+
+/* Old pages' semibold h1/h2 become the serif display. */
+h1[class~="font-semibold"], h2[class~="font-semibold"], h1[class~="font-bold"], h2[class~="font-bold"] { font-weight: 400 !important; }
+
+/* Sans subheadings: tracking-tight is too tight for the synthesised bold. */
+h3[class~="tracking-tight"], h4[class~="tracking-tight"] { letter-spacing: -0.005em !important; }
+
+/* .gs-icon sets display after the utilities, so re-assert hidden. */
+.gs-icon.hidden { display: none; }

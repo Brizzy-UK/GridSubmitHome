@@ -106,6 +106,15 @@ for (const [file, original] of sources) {
     return `<svg class="${classes}" aria-hidden="true" focusable="false"${extra}><use href="#${symbolId(name)}"></use></svg>`;
   });
 
+  // Keep icons the page already references through an earlier sprite, so
+  // adding one new <iconify-icon> never drops the rest.
+  if (pageIcons.size) {
+    const byId = new Map(Object.keys(cache).map((name) => [symbolId(name), name]));
+    for (const m of html.matchAll(/<use href="#(i-[\w-]+)"/g)) {
+      if (byId.has(m[1])) pageIcons.add(byId.get(m[1]));
+    }
+  }
+
   if (!pageIcons.size) {
     if (html !== original) await writeFile(file, html);
     continue;
